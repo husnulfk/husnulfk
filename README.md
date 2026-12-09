@@ -21,4 +21,3 @@
 <img src="./assets/equalizer-26w.svg" alt="Equalizer — 26 Weeks of Contributions" width="100%" />
 
 </div>
->>>>>>> master
