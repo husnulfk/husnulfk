@@ -729,11 +729,17 @@ function generateLinerNotesSvg(data, theme) {
   const W = 880;
   const H = 216;
 
-  const bioParts = [];
-  if (data.user.bio) bioParts.push(data.user.bio.trim().replace(/\.$/, "") + ".");
-  if (data.latestRepoName) bioParts.push(`Working on ${data.latestRepoName} right now.`);
-  const fullBio = bioParts.join(" ") || `Building software on GitHub as @${data.user.login}.`;
-  const bioLines = wrapText(fullBio, 68, 2);
+  const bioLines = [];
+  if (data.user.bio) {
+    const cleanBio = data.user.bio.trim().replace(/\.$/, "") + ".";
+    bioLines.push(...wrapText(cleanBio, 68, data.latestRepoName ? 2 : 3));
+  }
+  if (data.latestRepoName) {
+    bioLines.push(truncate(`Working on ${data.latestRepoName} right now.`, 68));
+  }
+  if (bioLines.length === 0) {
+    bioLines.push(`Building software on GitHub as @${data.user.login}.`);
+  }
 
   const statsItems = [];
   if (data.user.location) statsItems.push(data.user.location);
