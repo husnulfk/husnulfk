@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="238" viewBox="0 0 880 238" role="img" aria-label="Equalizer 26 Weeks">
+  <style>
+    @keyframes eq26Bounce {
+      0%, 100% { transform: scaleY(1); }
+      30% { transform: scaleY(0.5); }
+      60% { transform: scaleY(1.15); }
+      80% { transform: scaleY(0.72); }
+    }
+    @keyframes eq26Idle {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(1.8); }
+    }
+    .eq26-active {
+      animation: eq26Bounce 1.45s ease-in-out infinite;
+    }
+    .eq26-idle {
+      animation: eq26Idle 2.3s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .eq26-active, .eq26-idle { animation: none; }
+    }
+  </style>
+  <defs>
+    <clipPath id="eq26-clip">
+      <rect width="880" height="238" rx="14" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#eq26-clip)">
+    <rect width="880" height="238" fill="#F3EFE0" />
+    <rect width="880" height="34" fill="#F1E05A" />
+    <text x="36" y="21.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+      font-size="11" font-weight="700" letter-spacing="1.8" fill="#272318">EQUALIZER  ·  26 WEEKS</text>
+
+    <!-- 26-Week Bars -->
+    <rect class="eq26-idle" x="36.00" y="190.00" width="13" height="4" rx="2.5" fill="#DFD9C7" style="transform-origin: 42.50px 194px; animation-duration: 1.15s; animation-delay: 0.00s;" /><rect class="eq26-idle" x="53.60" y="190.00" width="13" height="4" rx="2.5" fill="#DFD9C7" style="transform-origin: 60.10px 194px; animation-duration: 1.80s; animation-delay: -1.32s;" /><rect class="eq26-idle" x="71.20" y="190.00" width="13" height="4" rx="2.5" fill="#DFD9C7" style="transform-origin: 77.70px 194px; animation-duration: 1.41s; animation-delay: -0.84s;" /><rect class="eq26-idle" x="88.80" y="190.00" width="13" height="4" rx="2.5" fill="#DFD9C7" style="transform-origin: 95.30px 194px; animation-duration: 2.06s; animation-delay: -0.36s;" /><rect class="eq26-idle" x="106.40" y="190.00" width="13" height="4" rx="2.5" fill="#DFD9C7" style="transform-origin: 112.90px 194px; animation-duration: 1.67s; animation-delay: -1.68s;" /><rect class="eq26-idle" x="124.00" y="190.00" width="13" height="4" rx="2.5" fill="#DFD9C7" style="transform-origin: 130.50px 194px; animation-duration: 1.28s; animation-delay: -1.20s;" /><rect class="eq26-idle" x="141.60" y="190.00" width="13" height="4" rx="2.5" fill="#DFD9C7" style="transform-origin: 148.10px 194px; animation-duration: 1.93s; animation-delay: -0.72s;" /><rect class="eq26-idle" x="159.20" y="190.00" width="13" height="4" rx="2.5" fill="#DFD9C7" style="transform-origin: 165.70px 194px; animation-duration: 1.54s; animation-delay: -0.24s;" /><rect class="eq26-idle" x="176.80" y="190.00" width="13" height="4" rx="2.5" fill="#DFD9C7" style="transform-origin: 183.30px 194px; animation-duration: 1.15s; animation-delay: -1.56s;" /><rect class="eq26-idle" x="194.40" y="190.00" width="13" height="4" rx="2.5" fill="#DFD9C7" style="transform-origin: 200.90px 194px; animation-duration: 1.80s; animation-delay: -1.08s;" /><rect class="eq26-idle" x="212.00" y="190.00" width="13" height="4" rx="2.5" fill="#DFD9C7" style="transform-origin: 218.50px 194px; animation-duration: 1.41s; animation-delay: -0.60s;" /><rect class="eq26-idle" x="229.60" y="190.00" width="13" height="4" rx="2.5" fill="#DFD9C7" style="transform-origin: 236.10px 194px; animation-duration: 2.06s; animation-delay: -0.12s;" /><rect class="eq26-idle" x="247.20" y="190.00" width="13" height="4" rx="2.5" fill="#DFD9C7" style="transform-origin: 253.70px 194px; animation-duration: 1.67s; animation-delay: -1.44s;" /><rect class="eq26-idle" x="264.80" y="190.00" width="13" height="4" rx="2.5" fill="#DFD9C7" style="transform-origin: 271.30px 194px; animation-duration: 1.28s; animation-delay: -0.96s;" /><rect class="eq26-idle" x="282.40" y="190.00" width="13" height="4" rx="2.5" fill="#DFD9C7" style="transform-origin: 288.90px 194px; animation-duration: 1.93s; animation-delay: -0.48s;" /><rect class="eq26-idle" x="300.00" y="190.00" width="13" height="4" rx="2.5" fill="#DFD9C7" style="transform-origin: 306.50px 194px; animation-duration: 1.54s; animation-delay: 0.00s;" /><rect class="eq26-active" x="317.60" y="172.00" width="13" height="22" rx="2.5" fill="#F2E7A0" style="transform-origin: 324.10px 194px; animation-duration: 1.15s; animation-delay: -1.32s;" /><rect class="eq26-idle" x="335.20" y="190.00" width="13" height="4" rx="2.5" fill="#DFD9C7" style="transform-origin: 341.70px 194px; animation-duration: 1.80s; animation-delay: -0.84s;" /><rect class="eq26-active" x="352.80" y="127.00" width="13" height="67" rx="2.5" fill="#F1E05A" style="transform-origin: 359.30px 194px; animation-duration: 1.41s; animation-delay: -0.36s;" /><rect class="eq26-active" x="370.40" y="164.00" width="13" height="30" rx="2.5" fill="#F2E7A0" style="transform-origin: 376.90px 194px; animation-duration: 2.06s; animation-delay: -1.68s;" /><rect class="eq26-idle" x="388.00" y="190.00" width="13" height="4" rx="2.5" fill="#DFD9C7" style="transform-origin: 394.50px 194px; animation-duration: 1.67s; animation-delay: -1.20s;" /><rect class="eq26-idle" x="405.60" y="190.00" width="13" height="4" rx="2.5" fill="#DFD9C7" style="transform-origin: 412.10px 194px; animation-duration: 1.28s; animation-delay: -0.72s;" /><rect class="eq26-active" x="423.20" y="112.00" width="13" height="82" rx="2.5" fill="#F1E05A" style="transform-origin: 429.70px 194px; animation-duration: 1.93s; animation-delay: -0.24s;" /><rect class="eq26-active" x="440.80" y="149.00" width="13" height="45" rx="2.5" fill="#F1E05A" style="transform-origin: 447.30px 194px; animation-duration: 1.54s; animation-delay: -1.56s;" /><rect class="eq26-active" x="458.40" y="82.00" width="13" height="112" rx="2.5" fill="#B6A83E" style="transform-origin: 464.90px 194px; animation-duration: 1.15s; animation-delay: -1.08s;" /><rect class="eq26-active" x="476.00" y="119.00" width="13" height="75" rx="2.5" fill="#F1E05A" style="transform-origin: 482.50px 194px; animation-duration: 1.80s; animation-delay: -0.60s;" />
+
+    <!-- Stats Stack -->
+    <text x="536" y="76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+      font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#68707A">ON REPEAT</text>
+    <text x="536" y="100" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
+      font-size="21" font-weight="800" fill="#14171A">1 day</text>
+
+    <text x="536" y="128" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+      font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#68707A">LONGEST PLAY</text>
+    <text x="536" y="152" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
+      font-size="21" font-weight="800" fill="#14171A">5 days</text>
+
+    <text x="536" y="180" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+      font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#68707A">PLAYS THIS YEAR</text>
+    <text x="536" y="204" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
+      font-size="21" font-weight="800" fill="#14171A">194</text>
+  </g>
+</svg>

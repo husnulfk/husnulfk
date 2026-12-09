@@ -1,0 +1,263 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="418" viewBox="0 0 880 418" role="img" aria-label="Husnul GitHub Mixtape Hero">
+  <style>
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(1); }
+      25% { transform: scaleY(0.45); }
+      50% { transform: scaleY(1.18); }
+      75% { transform: scaleY(0.65); }
+    }
+    @keyframes eqIdle {
+      0%, 100% { transform: scaleY(1); opacity: 0.75; }
+      50% { transform: scaleY(1.85); opacity: 1; }
+    }
+    @keyframes reelRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .eq-bar-active {
+      animation: eqBounce 1.4s ease-in-out infinite;
+    }
+    .eq-bar-idle {
+      animation: eqIdle 2.2s ease-in-out infinite;
+    }
+    .reel-spin {
+      animation: reelRotate 6s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .eq-bar-active, .eq-bar-idle, .reel-spin { animation: none; }
+    }
+  </style>
+  <defs>
+    <clipPath id="hero-avatar-clip">
+      <circle cx="386" cy="110" r="26" />
+    </clipPath>
+    <clipPath id="cassette-label-clip">
+      <rect x="60" y="50" width="368" height="142" rx="8" />
+    </clipPath>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="880" height="418" rx="16" fill="#0D1117" />
+
+  <!-- Cassette Outer Shell -->
+  <rect x="36" y="28" width="416" height="258" rx="14" fill="#1A1F29" stroke="#2B3240" stroke-width="1.5" />
+
+  <!-- Cassette Cream Label -->
+  <g clip-path="url(#cassette-label-clip)">
+    <rect x="60" y="50" width="368" height="142" fill="#F3EFE0" />
+    <!-- Top Dynamic Language Color Strip -->
+    <rect x="60" y="50" width="368" height="26" fill="#F1E05A" />
+    
+    <g transform="translate(72, 55)">
+      <rect width="16" height="16" rx="3.52" fill="#F1E05A" />
+      <rect width="16" height="16" rx="3.52" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="0.75" />
+      <text x="8" y="11.52" text-anchor="middle"
+        font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
+        font-size="8.0" font-weight="800" fill="#18181B">JS</text>
+    </g>
+  
+    <text x="96" y="67" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+      font-size="10.5" font-weight="700" letter-spacing="1.4" fill="#272318">SIDE A  ·  JAVASCRIPT</text>
+
+    <!-- User Name & Subtitle -->
+    <text x="74" y="106" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
+      font-size="22" font-weight="800" fill="#14171A">Husnul</text>
+    <text x="74" y="125" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
+      font-size="12" fill="#68707A">Greatest hits, 2026</text>
+
+    <!-- Avatar -->
+    <circle cx="386" cy="110" r="28" fill="#FFFFFF" />
+    <image href="data:image/jpeg;base64,/9j/2wCEAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDIBCQkJDAsMGA0NGDIhHCEyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMv/AABEIAMgAyAMBIgACEQEDEQH/xAGiAAABBQEBAQEBAQAAAAAAAAAAAQIDBAUGBwgJCgsQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+gEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoLEQACAQIEBAMEBwUEBAABAncAAQIDEQQFITEGEkFRB2FxEyIygQgUQpGhscEJIzNS8BVictEKFiQ04SXxFxgZGiYnKCkqNTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqCg4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2dri4+Tl5ufo6ery8/T19vf4+fr/2gAMAwEAAhEDEQA/AMKFFd84OcVbC4Y4X5sd+4ojWNnXcwBA6DipvKwGXJwR8rHsamIFDRdQbUPtIIAMUhU7R27VneLNW+zwC2ikOWHzjHQVleHdTOl+JJ4JmCxzEgsegNZ3ie4+06pKyMWQuefUVQGXaQC9vfNl4iU9K2ptcjgXyoBwvGRWGPtEuIoExH0OB1rSsNEOQZck9eaqKEyJrm4ujlSTnnipo9NnkGTnmt+CxVAAFGR+FS48sjaOaogwf7G4G4t64pH0VdpHOfrW6ZCxwVOR1qN5EHBB9OTQBzjaMFzmmf2esakqK3ZWU42nJ9KqMy5HP1oKSMlrRVXJX5vSo3gj2+vuK0ZAjZw2fWq7xjkjA4qXo7lFA2yAZUnk96ia3VXODVx42Ix171WkiZiTnGP1qQIzGwoMfy8DmoXWaM8MSPao/OkHegCyxOMZOMYFVt8kZ+8eakS4GRvHHep9kcqkKwNAEEd0yOGI5HQg4rqtH8bT2hEdyfNiwB/tD/GuSeFkPOKYUYDJBxQB7Tp+sWOqQh7eZSe6nqPwqy6cd68m0jR9YnjW809XAB4ZTXp+kfbn05P7QQLOBgkd6AFljJ6etReU1XnSmeXQANaqIt+4DaM5xVmCVJtoZSVYcFugNVIBKJMSeWCe3WpVvrS0MpvJANhyA3GB7VCHY4XVbBTqlyoADhsioBYiUruz8vU+tWdU1u0vdZeS153ECleUqOeDiqQiSKOGMbVQYHfFTiUDr1qjHONucjFOWQHpgd60iyWXvteDwBigXRJ6AVnuxz75pytncD+FMkum4UnHrUMmw89TVUt157U0SHucUALLjO7v0FU5gcZ9PSpmfJ3DBx2qF8ZJGNxoZaKU00iKXC/hWf8A2iyMRj26Vrth2ZeoqjcacruWU478VDuMq/2gQQQDxR9v5+7TW06YAkYI7VE1rMpwVpAWBeRv94EfhUZ+zu+M8E1GtrI2c8U77HIehzQAptkJ+SQfjTWtZkG5RkeopPssq56DHvWpYqSoUsDxzmgDLMxOFkHOepqxb7ZE8tznJ61cu7QOhJAz61mA+Q5VgcdjQB6B4D1U2ty2lSuBDJloj6N6V6A6e36V4VBeyRSJLExWRGDKRXtWh6lHrGkQ3aH52GHGejDrQASJz0pmyrssff3qLZQBiPIVd03NIzDK44rjvGWrTBY7MSKePmK1vsvnOshdi45RV5z9a4HxBK82rSKRg5xis4u7LkrIt6DahVN04yT0zV68dt27t7UyzBhtI0HYc1ZUCU4YYBrXoQZq3C5xk5qzHPuPBPHr2pbrTC6Zj696y5Ibq3y+Dj3oTsI293ykqCR1qJrgxjDA4PesmLVinEgPSr8eoW9x8rY59apMVrDZNTjUkVE2qQ7d27LelLd2UE0W5Sd3XisKW2khJyvGetDdgsaz6tGoOD19BVdtTXdlScfSszGDjFFK5ReN/wAkgHJ705dTK/w4rP4opNgacepxqo3A5qU6lbtnj8ax6k8iQjIQn6UgNJr23J5498VG17Dglck/Ss0gg4II+oooAuG6Vnx/e601pJrc7kY4PrVWpUmwmx+V/WgDTttSjlULKAGovLUSoSmCRyKxzgHjpVu3vWQ7X5XoKAIFDxybT1Fd98OdW8nU5dOkbCTjcmf7w/8ArfyrjmVW+cCm6ffPpur290pIMUisfpnmgD3+VQfzqPZU0Mi3VvHOhykihgfY0/Z7UAeeNciUiSDZCyjDAdM1wF6GfXJA/J3813sN1axpvtLZpGkXJ57/AI1xF6G/4SKUyLtJfOAc4rOG5rPY1UcDb2FTxN0yc9qp78DrT4pCDt4wD19K0MjYj2sOhznFNuxHtbfjAHp1qKJyVHPQ81Bf3BWI+uK0TIMOe0SSUt90DtUKWBZvkPOcVdUF4Cw+93rOivHtp8N2PNS9yxz297bHcrMRVdryVuHGfwro4LqO4jweSe9Qy6fDu3KowaGgMGKUb8soIPtWnBbxzJ90Dn8qkktI4ju8sAelRrIsPKkAZ6etFu4Ej6cjYwo/AVG2lq4KquHIyOOtTx3obG7g9MVfglG4ck+nNJqwHJSxvBKUYEMpqa3vGhPzKGXvmt3WtMMyCWFeR1PrXPtaXEa7mhcAd8UgNsfZNQhYjAb0rFubR7ZyCCV7GolZkbcpII9KuJfeYuy454wDQBRoqSWMIcg8HpUdABRRRQBLFM0Zxk49KJ+SGHI9aipwbA2npQB7B8NNXN/oTWUjZktDgZP8J6V2201418NtXTTvEZtpSBFdp5YJ7N2r2TfH/fT/AL6oA81eCGCPeX5P97j8hXJ+IIXTWUuFTYsoznGBmuvRdsTxy7ArjqDkg/WszUHRtJkR48zoSN7d6hbmslc5vzOAA3PGatwsMA9+9ZJlIwOfSr1vIdgyvHrVmRqRSt19aztUnKpjdjNTRyN1B9j7Vn6qRtAzzmqQmO0+4DRsufmFUr+PbOT61Fby+VMCeh61au1EkJcA8c5NLoMgtp2iJ4yMjn0rVg1NcjcQR2qx4X02LUVliZQXPTmoNd8OXOkyF1QmL19KLgaG6O8iAjIJxnPvWNqFtLC49Ce1VrO/ktXyDxW/HNDqNrgtl8YGR0ouBy/msGBDEVfstSaOQCQ8dqqXds1rOUPTsag6Gi4HdWlws8eGKn0zXX6Fotjq8PlmOMPj6nNeR2WoSW0gDfMma9E8H+IRZ6jGC2EkOPoaljTsR+Jvh21okksQIOcjArza4ha3neJuqnFfWmpra32gNc7V+5k5+lfN2raWL7UruaAFVVjjikjSa0ObWRlGOo9DTTyeKQjDEHscUVRkFFaei6NNrV00MP8ACMmk1XRLvSZSsqMV/vAGgDOGO9G07sDn0xSVo6RdJY6vZ3boHWGVXZSM5APNAFJHltp0kXckiMGU9CCK0P8AhI9W/wCf6X86981Dw3omuWqyy2ULLKoZWVcHke1Yv/Cs/D3/AD7n/vo/40Acl5yhzKx81QPmUDAWpLs209lI0h3vtOFUYGMVC5kxgIAWOAoHWpoLc2sYMpUcfdHp3GazRuzzi5G2dlxgA1etZMwYUHtzmoNWXbqMuM4JyM02xciQpnAPvWiMGaKtxg5qpqQ+VT71K8uG4Ht0qG8IZCe1AGfVqNw8W3PJ61VqZRtjDDOfUUAaGiakNJv/ADGzt710uueNLXULAwLFubbjO2uHkwx3CmUDuKxBYkDAPapIZ5LeQFSRg5xnFRqcMDjODXXw+H11bSxNbxkOB1AoEYM11HewYfAcetUPJk7ISPXFXJNIu45WTyzuHHSp9OuGs7xYbuNgC2CG4xSY7dzKKsOqkfhVuxvntZRknZ7da9WtPBllrdmJYF6ryRzn8KydW+GE8KM1uGDDpkcVPOkaeybV0dBofiv+0PC0luZDvC4IzzjtV3wP4O/tCCWSYN5bsfxryqyS88OavHFdB1hdwpPY19LeG7y2tNCilhUMhGdwoulqUot6Hhnj/wCHN9pGovPYwPJA5JIA6Vwsej6jK+xbObcf9nFfYDatpWowbZzFuPBD4/rWe0GgwtujEII54xT5tCHA8z+GngmbTI3u76LbNJ0B7Ctjx9p1idHYPGvnSHamBzmumvvEVnANtshlPYIK5dbK+8Q6st3eq0VvGcpGx60nIaieR+LPDjaTBbzhcKwANcxExVs17f8AFPTlfw0ZVB/ckYwO1eGA4pxd0RJWPoH4f6suqeFLdGYeZa/unHsOn6V1GV9a8N+GniFdJ1w2lwwFvdDbknhW7H+leyf2vYf8/UP/AH0Kok8uhJkBdG2qR8hPFMjSV0DvuaRTwz8KPwpbSdFuFJhMrfwbuQD9KdPcvJNiXKqTjYB1+vtWZs9jjPEW5r/zWADMMNj1rJU7WDeldR4ssWt4IJC6vljyvQD+tctVrYyZdYnAIbORzQSZI9uRx1461BC2QV5yP5Um7APJpiIj1NLuOzb2oOM8dKAMkD1oAcYZFQOVO00zBr3Dwr4BtdX0FHljHmOmM7fasW4+CmryXhS3JMXYlelA0jy2GJp2CIMsxwBX1Z8NPB1vB4TtmvIgZJEBx6cVzfgn4Hx6deR32qymRkPEZHFe0qsVlbKiBUjQYA6YFANHDX/ww0uS6FxDH0PK4rD8QfCCz1G2xCuJQOvQ16pbzPMWYrhe2anIB7VDjfW5XM1ozxTwn4c1nw1fiymVpIc8N14r0yTSEmhBMa5Iycit0wxk5KDP0p20AYxxUezb3L9tbZHlHib4cwaxFIEiUOeV9jV7wL4fvtH037FefMqZAB9K9FaFCPu1GYEUfKMEUnFpWK9qmc1c+GbGcEmBVYnPFUG8J2ac7TxyMmuwZcKaqSpuYgngilYfMznYtFtbaP5IVXHcdaDAirtA/KtZ1APriqFwVUHbj3piucp4p0oarpFxZDq6nH4V8z3Vu1rdy278NG5U/hX1XI+66RT64r5/+Jmk/wBl+LpyE2pP84+vergZ1FsZtz4W1C10W21y3PnWsgDbo+qH3/EVmfbdQ/56TfrXo3wu8QpJFL4fvAGRgXh3d/UV6T/Zlh/z6Rf98CtDM8vtrAwW+6aVVUnICnn86azrcSbogV8vjcf4qreTNGxSQEp1QsePyp8UrJL5kPOB82e1Zo2ZQ1vTpF06ZpVUSff+Zstj6dq4vqcCvQtSRyFfPmLKu1eeAfeuSsNMlm1byyrBUbcWx71SdiGrlW5sp9PmRJhguoYY7g1XY9cCu51KxOpacYBzLHko57e341w7g4xjBXg5pp3JasR05FZ2wgyabUlu+yZTjPNMR7Z8MviBFaQx6fqSspjwqttr2qHxXo8sYaKUtnsBXjfgDTLDVIkE8KyEAHOO9e06V4c06ziUxWyr3HGeahSuacqW4qazLdjFlbOf9puMVYhsZ5nWS8l34OQg6CtJI0jXCKAPanVST6kuXYRQFAAGKWiimSFFFISMUALUbnjpUUtyqHaDzVaS7AHWsnNFqDepLK2e9U5m2tyailvFA4YZ9KzZr0AHvWbkbKDsWp5AFyG5rJuZgvOc1DcX+FOCcVjXmo/LjI/ClzFKm+pKZd97Hz3/AErgPjPpnmWVpqKDIRtpPsa7fSFe6uvtB5VeOaz/AIiwLc+D70dNi7h71tT2Mar1scd8PNDsNS8N2920ZS7t52IkU8nBruvsB/57y/8AfVc38MYGg8HRMwAEjuwPtmuxyPWtDI8iuW8990rkAjIGeT/hSL5MQMkrYLcFB0/+vTLgxeYsEbgH+8aQwOkiys33eASOSPaszW+o55UmZreaIpDtBjA6k077ObWQPI20ddi9/rTGBd1T+LPyk80+9Vsw3KsSykJKrc5HrihlEkUZ87eEbZkMOw+lcj4ms4bXWWeEjypRux6HuK6qOeeWTyo2VUb7mRzj09qxtds1ktXRI3EkJ3c9R6gmhOxMldHJ4ycUnQ1I0Mqxh2jZQe5FMBHQ1oZHrvwk1QJdpCzjqBjNfS1o263U+1fGngnVv7O8QQ4faGYAGvrTQNRW6sYnDg5GayWjNmuaNzfopgkBGaDKoGc1pzIxsx9FQvcogyaqvfqDkH5fWpc0ilBsvlgOpqjdXYQFazbrWY4xy4B+tc7qHiKFOfOXjpz3rGVS+hvCjrqa9xqA3NhsZ4+tZ76mFUkMCAPWuP1DxNvBKDcPfvWU+q3VweDtU54HFY63OtRSVjsZdcQzMgOT6VTuNSIGQ3TrzxXMI3lYd2yT1INMnvGkYhScelMTstjSu9XLZwevOKjsILrVZ9iKQgPzMBxil0LRG1OVp7hisKHGAeTXaQ2tvbQiO3IQjnr0rWNO+phUq20RDb20NpAsKAoQOuetQ39vHd2klvMokjdSrAjqKtSM/OdrCqUki4wpKmuhbHI3dlGC0g063S2tVWOJBgIOgp24/wCz+dE7Z7Bh6iq3/AG/OmI8luifOEY+91jYd/apXkmeAMcFk+8oqNPs8uXkY+T168k/0p8haZF2fJGD8o6bhWZsrDoLoBRJs3SE4Of4f/rU7zDI27eOO46fh600W9uFM7sVUrjywf502KItOuwKqnkA9qGrjLbvFBsVFbDDIbrz9fWrIign2SXDZkA5jXnI7Zqs/l7fJd/vHO4jofb/AAqzHEUkUvgscAJkHP1/wqXoBi+IoPP0xnMaKyAnI6AelcNXpOqWjvBcJCoaDaSGBwF9h61wNnptzfGTyIy2wZOKuD0sZzWtyCFmWeMoxVtwwR2r3r4eeOAsS6bet5dzGOd7c14EQUYgjDKa7G10y51mxgvdNkK38SfMc43Y4xn1omk1qOnJp6H1DDrSMgKSA/jTZdYGPvjr2rxzwdJ4jNkHvvmYTiMwNwwGPvGpbzx3Hp2rSabeI6yIQBjuD0rnaeyOlcu56lJrQ5ySMe/WqUurDbjecHnrXHrfyTxLMucEZ96ilupF65PcClys0Tibd/d+cOHI9eawrmFWBLMCcZHamPelsAj8aqT3ZPGw5AxwKLFXGSeUgJUc+5qMXC4AAGQM1XdnlJ2q3vmpoLM7xvHJ4Jp21JcrD0LysB78VuadpSSBmIySODVKNAmFUADucVs2l75OFUDPvVKNjNyuQ6RevavJCvDKxBHrXRR3sdwgLJ8+OQOtcTLcm312fkAEA/nWtFdCQjacHrmtImUlc3N6BfkfDdcGq0shKncNx9qrxXgdGSRfnHQjrTJXQ/dcg1otjFqw2VgoPJH1qDzj/fpJHcg4Kt9ah3S/3UpknltvZujMincvXPpS3KsU3BmZ14z/AEFI804twUO0Y5A61WgvPnyWHB+X61maxLwjPlFpVKt1IP8AOi1Eqb4gN2RuBPYVWuZ3MfmKxIHJA6VJDM8lu20FQRn60FF6KXh4nZc9QSOPwqzIjGJHQt5o6epH0rOtLoBy7Ip8sfLn/PWrn2h5ofOB+fONoPUelJgaUP8ApURCKCMYUNwN3pVW1SG0keVLdY1Y4dAOc98CkF20ToAu1CByOi1aeVY4Jgi5bHzyf3vpUjW5x/iPRw7SXlooIQ/OF7jsau/DrURb6qbd+VOSAema6Wxkt2gMQVSrJgZHGPSodJ8PWVlqD6nAzDAyFzwvt9armurC5feudzo91D/asstwwjYAA7uhPY/rVj7Hp9/JPPNp0Jvg5UytGCVHoDiqFjd2JjMckZMkqbN5Gfr+NdHpFu8dggml34GBkflUpFSZnaXZxyefbED5DmnXWjhhtUClkl+wa2GJAikG01syTKVyABV2EnY5JtPVHw6cCmSWkasHX7pHTNbV5KHI+XHtiqJ8tj8y0rD5jOMaKSV+6e1NVCzfKOf51aLQKxHykj9ahllUghR+VFg5hg+QZGAfSnRycjpVYyfMQTx2oWT5u/tSsHMUdVk26q7+qjHFS2t4QRzzVHXiyXUcuMqV6+9Vo5yyg56UIJHWi73jeh+devvU63PnLu2g8c1zVreFWyOKuCcxuJATtPXFWjOSNJyPmJUjHpUfmL7/AJ1C0wKgiT5T60zzF/virMjzme52wgInye1NRYCoJUYB3ADufWq2xo1C7twxz6VJbxsEYj5V9fWszRXJ1kjlOCwIP8I9KkLx28aohJJ4BNUkidpC0ZwpPC1ZEaBGRzknp7UFLYlhaJVZnOW6496s2vzOzK6rFjk57+1URE0cbGQAL/On2yM0TfOAvXI7H2oGazgOyRrjYOp96tQyxKgiRsleOo5xWLG0hkVFLMMfMD0+pqysRe5V0dd44bP8VS2BpkwxxRRktvZhtYD7vPQVtW4tVtX2AF3bGdwwD6VgSwhoYlDBmVuCT37/AIYq5HGhdlSXBZRuVT0bt+GKRVzolhiWKzjbLP5mVYcfUD867VCI4QAccVwlpGsl9ZRFjI0bbi3v3rsnlYL7AcGritCJNmJrYDAsPvdQTVnS71r3T1LZ3KMGs7WJiRjHSqGgXTR6g9tkbXTcBnoc0BrY3Z3w56+mc1RlbOeSM8YFWrgEZIxgHp61nTPyc0Bcgl+VsAd85qBpCBgDinuwXAz9aqu/BAbv34oGKXBPUAe1IZcABeoNQlsEseAPTvULzZJ+Y49KALl5F9ssXjbrjIPoa5uxlZmeJiCVroIZmCYzWR9jCa0WQjY+WOKVtSk/dsW0gfhuce9TLIyqVbHNTscJx+tVp2wAaZk2WYJS8W0qDtPepf8AgC/nWbbSgs/X86sb19/zqtRWPN5HfzNhOVPIqfz90YQ5OPQcVBL/AK5fwp0fR6kCxHLIoO1gB0z60RtIZdpyWHNMT/Vr/vVNF/x9N/1z/rQBK7yGL73zgjr3FQQs/LKx8tTnb6VM/wDQfyqG2/49rj60GhdjkYjcmcnsaltGcXG7OBg5Hv6/Sobfr/wEfyqe2++f92l1AsRpKbhgmQm75c/rV9Nx1VmB3K6bTjtjpUMP3x9W/wDQqmtf+PtvrUsDd8Oxyf2orO/3AR9feuylmAiOSciuT0D/AJCT/SukuP8AVt9K1WxnLcwNRcyyNWdpTj/hI19AmKv3f3mrL0j/AJGAf7opFdDrbo4B2msqU8n+RrSuOlZk/wB56bJZWlOTk4qvIyKMkippfuVQueg/z3qQI5rjJ2KOaZEhbPH19qhP/HwPrVu16y/SgqI/csUR7Y61Vt7kC9xx8wxUt1/q5PoKz4f+P5KAWxss+SQOnWs65l5PPSr/AH/Csq6+8fpVdBD7Nx8+T04q15g9az7P/lp9RVqqA//Z" x="360" y="84" width="52" height="52" clip-path="url(#hero-avatar-clip)" preserveAspectRatio="xMidYMid slice" />
+    <circle cx="386" cy="110" r="26.5" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="1" />
+
+    <!-- Magnetic Tape Window -->
+    <rect x="114" y="138" width="260" height="44" rx="22" fill="#231C18" stroke="#3D322B" stroke-width="1.2" />
+    <rect x="164" y="148" width="160" height="24" rx="4" fill="#17120F" />
+    <rect x="172" y="156" width="144" height="8" rx="2" fill="#2B221D" />
+    
+      <circle cx="146" cy="160" r="14" fill="#322721" stroke="#4D3E35" stroke-width="1.2" />
+      <circle cx="146" cy="160" r="10.5" fill="#1C1612" />
+      <g class="reel-spin" style="transform-origin: 146px 160px;">
+        <line x1="150.50" y1="160.00" x2="156.50" y2="160.00" stroke="#F3EFE0" stroke-width="2.2" stroke-linecap="round" /><line x1="148.25" y1="163.90" x2="151.25" y2="169.09" stroke="#F3EFE0" stroke-width="2.2" stroke-linecap="round" /><line x1="143.75" y1="163.90" x2="140.75" y2="169.09" stroke="#F3EFE0" stroke-width="2.2" stroke-linecap="round" /><line x1="141.50" y1="160.00" x2="135.50" y2="160.00" stroke="#F3EFE0" stroke-width="2.2" stroke-linecap="round" /><line x1="143.75" y1="156.10" x2="140.75" y2="150.91" stroke="#F3EFE0" stroke-width="2.2" stroke-linecap="round" /><line x1="148.25" y1="156.10" x2="151.25" y2="150.91" stroke="#F3EFE0" stroke-width="2.2" stroke-linecap="round" />
+      </g>
+      <circle cx="146" cy="160" r="3.6" fill="#F3EFE0" />
+    
+    
+      <circle cx="342" cy="160" r="14" fill="#322721" stroke="#4D3E35" stroke-width="1.2" />
+      <circle cx="342" cy="160" r="10.5" fill="#1C1612" />
+      <g class="reel-spin" style="transform-origin: 342px 160px;">
+        <line x1="346.50" y1="160.00" x2="352.50" y2="160.00" stroke="#F3EFE0" stroke-width="2.2" stroke-linecap="round" /><line x1="344.25" y1="163.90" x2="347.25" y2="169.09" stroke="#F3EFE0" stroke-width="2.2" stroke-linecap="round" /><line x1="339.75" y1="163.90" x2="336.75" y2="169.09" stroke="#F3EFE0" stroke-width="2.2" stroke-linecap="round" /><line x1="337.50" y1="160.00" x2="331.50" y2="160.00" stroke="#F3EFE0" stroke-width="2.2" stroke-linecap="round" /><line x1="339.75" y1="156.10" x2="336.75" y2="150.91" stroke="#F3EFE0" stroke-width="2.2" stroke-linecap="round" /><line x1="344.25" y1="156.10" x2="347.25" y2="150.91" stroke="#F3EFE0" stroke-width="2.2" stroke-linecap="round" />
+      </g>
+      <circle cx="342" cy="160" r="3.6" fill="#F3EFE0" />
+    
+  </g>
+
+  <!-- Now Playing Bar -->
+  <polygon points="72,213 79,217.5 72,222" fill="#4ADE80" />
+  <text x="86" y="221" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#4ADE80">NOW PLAYING</text>
+
+  <text x="72" y="241" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
+    font-size="13.5" font-weight="700" fill="#F0F6FC">lms-backend</text>
+  <text x="416" y="241" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    font-size="11" fill="#8B949E">★ 1  ·  JavaScript</text>
+
+  <!-- Progress Bar -->
+  <rect x="72" y="250" width="344" height="3.5" rx="1.75" fill="#2B3240" />
+  <rect x="72" y="250" width="154" height="3.5" rx="1.75" fill="#F1E05A" />
+
+  <!-- Cassette Capstan / Screw Holes -->
+  <circle cx="116" cy="270" r="5" fill="#11151C" stroke="#252C38" stroke-width="1" />
+  <circle cx="200" cy="270" r="5" fill="#11151C" stroke="#252C38" stroke-width="1" />
+  <circle cx="288" cy="270" r="5" fill="#11151C" stroke="#252C38" stroke-width="1" />
+  <circle cx="372" cy="270" r="5" fill="#11151C" stroke="#252C38" stroke-width="1" />
+
+  <!-- Right Panel: Tracklist -->
+  <text x="494" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    font-size="10.5" font-weight="700" letter-spacing="1.8" fill="#8B949E">TRACKLIST</text>
+  
+        <rect x="478" y="57" width="2.8" height="11" rx="1" fill="#F1E05A" />
+           <rect x="483" y="57" width="2.8" height="11" rx="1" fill="#F1E05A" />
+        <text x="494" y="66" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+          font-size="11.5" fill="#F1E05A">01</text>
+        
+    <g transform="translate(520, 53.5)">
+      <rect width="16" height="16" rx="3.52" fill="#F1E05A" />
+      <rect width="16" height="16" rx="3.52" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="0.75" />
+      <text x="8" y="11.52" text-anchor="middle"
+        font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
+        font-size="8.0" font-weight="800" fill="#18181B">JS</text>
+    </g>
+  
+        <text x="546" y="66" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
+          font-size="13" font-weight="700" fill="#FFFFFF">lms-backend</text>
+        <text x="842" y="66" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+          font-size="11.5" fill="#8B949E">★ 1</text>
+      
+        
+        <text x="494" y="94" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+          font-size="11.5" fill="#7D8590">02</text>
+        
+    <g transform="translate(520, 81.5)">
+      <rect width="16" height="16" rx="3.52" fill="#F1E05A" />
+      <rect width="16" height="16" rx="3.52" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="0.75" />
+      <text x="8" y="11.52" text-anchor="middle"
+        font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
+        font-size="8.0" font-weight="800" fill="#18181B">JS</text>
+    </g>
+  
+        <text x="546" y="94" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
+          font-size="13" font-weight="600" fill="#E6EDF3">lms-frontend</text>
+        <text x="842" y="94" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+          font-size="11.5" fill="#8B949E">★ 1</text>
+      
+        
+        <text x="494" y="122" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+          font-size="11.5" fill="#7D8590">03</text>
+        
+    <g transform="translate(520, 109.5)">
+      <rect width="16" height="16" rx="3.52" fill="#F1E05A" />
+      <rect width="16" height="16" rx="3.52" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="0.75" />
+      <text x="8" y="11.52" text-anchor="middle"
+        font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
+        font-size="8.0" font-weight="800" fill="#18181B">JS</text>
+    </g>
+  
+        <text x="546" y="122" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
+          font-size="13" font-weight="600" fill="#E6EDF3">demo-fe-lms</text>
+        <text x="842" y="122" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+          font-size="11.5" fill="#8B949E">★ 1</text>
+      
+        
+        <text x="494" y="150" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+          font-size="11.5" fill="#7D8590">04</text>
+        
+    <g transform="translate(520, 137.5)">
+      <rect width="16" height="16" rx="3.52" fill="#E34C26" />
+      <rect width="16" height="16" rx="3.52" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="0.75" />
+      <text x="8" y="11.52" text-anchor="middle"
+        font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
+        font-size="9.9" font-weight="800" fill="#FFFFFF">5</text>
+    </g>
+  
+        <text x="546" y="150" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
+          font-size="13" font-weight="600" fill="#E6EDF3">course-js</text>
+        <text x="842" y="150" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+          font-size="11.5" fill="#8B949E">★ 1</text>
+      
+        
+        <text x="494" y="178" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+          font-size="11.5" fill="#7D8590">05</text>
+        
+    <g transform="translate(520, 165.5)">
+      <rect width="16" height="16" rx="3.52" fill="#E34C26" />
+      <rect width="16" height="16" rx="3.52" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="0.75" />
+      <text x="8" y="11.52" text-anchor="middle"
+        font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
+        font-size="9.9" font-weight="800" fill="#FFFFFF">5</text>
+    </g>
+  
+        <text x="546" y="178" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
+          font-size="13" font-weight="600" fill="#E6EDF3">course-css</text>
+        <text x="842" y="178" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+          font-size="11.5" fill="#8B949E">★ 1</text>
+      
+        
+        <text x="494" y="206" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+          font-size="11.5" fill="#7D8590">06</text>
+        
+    <g transform="translate(520, 193.5)">
+      <rect width="16" height="16" rx="3.52" fill="#E34C26" />
+      <rect width="16" height="16" rx="3.52" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="0.75" />
+      <text x="8" y="11.52" text-anchor="middle"
+        font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
+        font-size="9.9" font-weight="800" fill="#FFFFFF">5</text>
+    </g>
+  
+        <text x="546" y="206" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
+          font-size="13" font-weight="600" fill="#E6EDF3">course-html</text>
+        <text x="842" y="206" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+          font-size="11.5" fill="#8B949E">★ 1</text>
+      
+        
+        <text x="494" y="234" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+          font-size="11.5" fill="#7D8590">07</text>
+        
+    <g transform="translate(520, 221.5)">
+      <rect width="16" height="16" rx="3.52" fill="#00ADD8" />
+      <rect width="16" height="16" rx="3.52" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="0.75" />
+      <text x="8" y="11.52" text-anchor="middle"
+        font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
+        font-size="8.0" font-weight="800" fill="#FFFFFF">GO</text>
+    </g>
+  
+        <text x="546" y="234" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
+          font-size="13" font-weight="600" fill="#E6EDF3">huffyyy</text>
+        <text x="842" y="234" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+          font-size="11.5" fill="#8B949E">★ 0</text>
+      
+        
+        <text x="494" y="262" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+          font-size="11.5" fill="#7D8590">08</text>
+        
+    <g transform="translate(520, 249.5)">
+      <rect width="16" height="16" rx="3.52" fill="#00ADD8" />
+      <rect width="16" height="16" rx="3.52" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="0.75" />
+      <text x="8" y="11.52" text-anchor="middle"
+        font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
+        font-size="8.0" font-weight="800" fill="#FFFFFF">GO</text>
+    </g>
+  
+        <text x="546" y="262" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
+          font-size="13" font-weight="600" fill="#E6EDF3">Kuliah</text>
+        <text x="842" y="262" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+          font-size="11.5" fill="#8B949E">★ 0</text>
+      
+
+  <!-- Bottom 52-Week Contribution Equalizer -->
+  <rect class="eq-bar-active" x="36.00" y="370.00" width="11.8" height="6" rx="2" fill="#0D586E" style="transform-origin: 41.90px 376px; animation-duration: 1.10s; animation-delay: 0.00s;" /><rect class="eq-bar-active" x="51.65" y="368.00" width="11.8" height="8" rx="2" fill="#0D586E" style="transform-origin: 57.55px 376px; animation-duration: 1.94s; animation-delay: -1.43s;" /><rect class="eq-bar-idle" x="67.30" y="372.50" width="11.8" height="3.5" rx="2" fill="#252B35" style="transform-origin: 73.20px 376px; animation-duration: 1.70s; animation-delay: -0.99s;" /><rect class="eq-bar-active" x="82.95" y="348.00" width="11.8" height="28" rx="2" fill="#B4A94A" style="transform-origin: 88.85px 376px; animation-duration: 1.46s; animation-delay: -0.55s;" /><rect class="eq-bar-active" x="98.60" y="308.00" width="11.8" height="68" rx="2" fill="#F1E05A" style="transform-origin: 104.50px 376px; animation-duration: 1.22s; animation-delay: -0.11s;" /><rect class="eq-bar-active" x="114.25" y="368.00" width="11.8" height="8" rx="2" fill="#0D586E" style="transform-origin: 120.15px 376px; animation-duration: 2.06s; animation-delay: -1.54s;" /><rect class="eq-bar-active" x="129.90" y="346.00" width="11.8" height="30" rx="2" fill="#B4A94A" style="transform-origin: 135.80px 376px; animation-duration: 1.82s; animation-delay: -1.10s;" /><rect class="eq-bar-active" x="145.55" y="357.00" width="11.8" height="19" rx="2" fill="#B4A94A" style="transform-origin: 151.45px 376px; animation-duration: 1.58s; animation-delay: -0.66s;" /><rect class="eq-bar-active" x="161.20" y="370.00" width="11.8" height="6" rx="2" fill="#0D586E" style="transform-origin: 167.10px 376px; animation-duration: 1.34s; animation-delay: -0.22s;" /><rect class="eq-bar-active" x="176.85" y="370.00" width="11.8" height="6" rx="2" fill="#0D586E" style="transform-origin: 182.75px 376px; animation-duration: 1.10s; animation-delay: -1.65s;" /><rect class="eq-bar-active" x="192.50" y="370.00" width="11.8" height="6" rx="2" fill="#0D586E" style="transform-origin: 198.40px 376px; animation-duration: 1.94s; animation-delay: -1.21s;" /><rect class="eq-bar-active" x="208.15" y="352.00" width="11.8" height="24" rx="2" fill="#B4A94A" style="transform-origin: 214.05px 376px; animation-duration: 1.70s; animation-delay: -0.77s;" /><rect class="eq-bar-idle" x="223.80" y="372.50" width="11.8" height="3.5" rx="2" fill="#252B35" style="transform-origin: 229.70px 376px; animation-duration: 1.46s; animation-delay: -0.33s;" /><rect class="eq-bar-active" x="239.45" y="370.00" width="11.8" height="6" rx="2" fill="#0D586E" style="transform-origin: 245.35px 376px; animation-duration: 1.22s; animation-delay: -1.76s;" /><rect class="eq-bar-idle" x="255.10" y="372.50" width="11.8" height="3.5" rx="2" fill="#252B35" style="transform-origin: 261.00px 376px; animation-duration: 2.06s; animation-delay: -1.32s;" /><rect class="eq-bar-idle" x="270.75" y="372.50" width="11.8" height="3.5" rx="2" fill="#252B35" style="transform-origin: 276.65px 376px; animation-duration: 1.82s; animation-delay: -0.88s;" /><rect class="eq-bar-idle" x="286.40" y="372.50" width="11.8" height="3.5" rx="2" fill="#252B35" style="transform-origin: 292.30px 376px; animation-duration: 1.58s; animation-delay: -0.44s;" /><rect class="eq-bar-idle" x="302.05" y="372.50" width="11.8" height="3.5" rx="2" fill="#252B35" style="transform-origin: 307.95px 376px; animation-duration: 1.34s; animation-delay: 0.00s;" /><rect class="eq-bar-idle" x="317.70" y="372.50" width="11.8" height="3.5" rx="2" fill="#252B35" style="transform-origin: 323.60px 376px; animation-duration: 1.10s; animation-delay: -1.43s;" /><rect class="eq-bar-idle" x="333.35" y="372.50" width="11.8" height="3.5" rx="2" fill="#252B35" style="transform-origin: 339.25px 376px; animation-duration: 1.94s; animation-delay: -0.99s;" /><rect class="eq-bar-idle" x="349.00" y="372.50" width="11.8" height="3.5" rx="2" fill="#252B35" style="transform-origin: 354.90px 376px; animation-duration: 1.70s; animation-delay: -0.55s;" /><rect class="eq-bar-idle" x="364.65" y="372.50" width="11.8" height="3.5" rx="2" fill="#252B35" style="transform-origin: 370.55px 376px; animation-duration: 1.46s; animation-delay: -0.11s;" /><rect class="eq-bar-idle" x="380.30" y="372.50" width="11.8" height="3.5" rx="2" fill="#252B35" style="transform-origin: 386.20px 376px; animation-duration: 1.22s; animation-delay: -1.54s;" /><rect class="eq-bar-idle" x="395.95" y="372.50" width="11.8" height="3.5" rx="2" fill="#252B35" style="transform-origin: 401.85px 376px; animation-duration: 2.06s; animation-delay: -1.10s;" /><rect class="eq-bar-idle" x="411.60" y="372.50" width="11.8" height="3.5" rx="2" fill="#252B35" style="transform-origin: 417.50px 376px; animation-duration: 1.82s; animation-delay: -0.66s;" /><rect class="eq-bar-idle" x="427.25" y="372.50" width="11.8" height="3.5" rx="2" fill="#252B35" style="transform-origin: 433.15px 376px; animation-duration: 1.58s; animation-delay: -0.22s;" /><rect class="eq-bar-idle" x="442.90" y="372.50" width="11.8" height="3.5" rx="2" fill="#252B35" style="transform-origin: 448.80px 376px; animation-duration: 1.34s; animation-delay: -1.65s;" /><rect class="eq-bar-idle" x="458.55" y="372.50" width="11.8" height="3.5" rx="2" fill="#252B35" style="transform-origin: 464.45px 376px; animation-duration: 1.10s; animation-delay: -1.21s;" /><rect class="eq-bar-idle" x="474.20" y="372.50" width="11.8" height="3.5" rx="2" fill="#252B35" style="transform-origin: 480.10px 376px; animation-duration: 1.94s; animation-delay: -0.77s;" /><rect class="eq-bar-idle" x="489.85" y="372.50" width="11.8" height="3.5" rx="2" fill="#252B35" style="transform-origin: 495.75px 376px; animation-duration: 1.70s; animation-delay: -0.33s;" /><rect class="eq-bar-idle" x="505.50" y="372.50" width="11.8" height="3.5" rx="2" fill="#252B35" style="transform-origin: 511.40px 376px; animation-duration: 1.46s; animation-delay: -1.76s;" /><rect class="eq-bar-idle" x="521.15" y="372.50" width="11.8" height="3.5" rx="2" fill="#252B35" style="transform-origin: 527.05px 376px; animation-duration: 1.22s; animation-delay: -1.32s;" /><rect class="eq-bar-idle" x="536.80" y="372.50" width="11.8" height="3.5" rx="2" fill="#252B35" style="transform-origin: 542.70px 376px; animation-duration: 2.06s; animation-delay: -0.88s;" /><rect class="eq-bar-idle" x="552.45" y="372.50" width="11.8" height="3.5" rx="2" fill="#252B35" style="transform-origin: 558.35px 376px; animation-duration: 1.82s; animation-delay: -0.44s;" /><rect class="eq-bar-idle" x="568.10" y="372.50" width="11.8" height="3.5" rx="2" fill="#252B35" style="transform-origin: 574.00px 376px; animation-duration: 1.58s; animation-delay: 0.00s;" /><rect class="eq-bar-idle" x="583.75" y="372.50" width="11.8" height="3.5" rx="2" fill="#252B35" style="transform-origin: 589.65px 376px; animation-duration: 1.34s; animation-delay: -1.43s;" /><rect class="eq-bar-idle" x="599.40" y="372.50" width="11.8" height="3.5" rx="2" fill="#252B35" style="transform-origin: 605.30px 376px; animation-duration: 1.10s; animation-delay: -0.99s;" /><rect class="eq-bar-idle" x="615.05" y="372.50" width="11.8" height="3.5" rx="2" fill="#252B35" style="transform-origin: 620.95px 376px; animation-duration: 1.94s; animation-delay: -0.55s;" /><rect class="eq-bar-idle" x="630.70" y="372.50" width="11.8" height="3.5" rx="2" fill="#252B35" style="transform-origin: 636.60px 376px; animation-duration: 1.70s; animation-delay: -0.11s;" /><rect class="eq-bar-idle" x="646.35" y="372.50" width="11.8" height="3.5" rx="2" fill="#252B35" style="transform-origin: 652.25px 376px; animation-duration: 1.46s; animation-delay: -1.54s;" /><rect class="eq-bar-idle" x="662.00" y="372.50" width="11.8" height="3.5" rx="2" fill="#252B35" style="transform-origin: 667.90px 376px; animation-duration: 1.22s; animation-delay: -1.10s;" /><rect class="eq-bar-idle" x="677.65" y="372.50" width="11.8" height="3.5" rx="2" fill="#252B35" style="transform-origin: 683.55px 376px; animation-duration: 2.06s; animation-delay: -0.66s;" /><rect class="eq-bar-active" x="693.30" y="370.00" width="11.8" height="6" rx="2" fill="#0D586E" style="transform-origin: 699.20px 376px; animation-duration: 1.82s; animation-delay: -0.22s;" /><rect class="eq-bar-idle" x="708.95" y="372.50" width="11.8" height="3.5" rx="2" fill="#252B35" style="transform-origin: 714.85px 376px; animation-duration: 1.58s; animation-delay: -1.65s;" /><rect class="eq-bar-active" x="724.60" y="362.00" width="11.8" height="14" rx="2" fill="#0D586E" style="transform-origin: 730.50px 376px; animation-duration: 1.34s; animation-delay: -1.21s;" /><rect class="eq-bar-active" x="740.25" y="370.00" width="11.8" height="6" rx="2" fill="#0D586E" style="transform-origin: 746.15px 376px; animation-duration: 1.10s; animation-delay: -0.77s;" /><rect class="eq-bar-idle" x="755.90" y="372.50" width="11.8" height="3.5" rx="2" fill="#252B35" style="transform-origin: 761.80px 376px; animation-duration: 1.94s; animation-delay: -0.33s;" /><rect class="eq-bar-idle" x="771.55" y="372.50" width="11.8" height="3.5" rx="2" fill="#252B35" style="transform-origin: 777.45px 376px; animation-duration: 1.70s; animation-delay: -1.76s;" /><rect class="eq-bar-active" x="787.20" y="359.00" width="11.8" height="17" rx="2" fill="#B4A94A" style="transform-origin: 793.10px 376px; animation-duration: 1.46s; animation-delay: -1.32s;" /><rect class="eq-bar-active" x="802.85" y="367.00" width="11.8" height="9" rx="2" fill="#0D586E" style="transform-origin: 808.75px 376px; animation-duration: 1.22s; animation-delay: -0.88s;" /><rect class="eq-bar-active" x="818.50" y="352.00" width="11.8" height="24" rx="2" fill="#B4A94A" style="transform-origin: 824.40px 376px; animation-duration: 2.06s; animation-delay: -0.44s;" /><rect class="eq-bar-active" x="834.15" y="360.00" width="11.8" height="16" rx="2" fill="#0D586E" style="transform-origin: 840.05px 376px; animation-duration: 1.82s; animation-delay: 0.00s;" />
+  <text x="36" y="398" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    font-size="10.5" fill="#7D8590">equalizer: 52 weeks of contributions  ·  194 total</text>
+  <text x="844" y="398" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    font-size="10.5" fill="#6E7681">@husnulfk</text>
+</svg>
