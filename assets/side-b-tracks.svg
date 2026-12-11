@@ -52,17 +52,17 @@
           font-size="12" fill="#68707A">03</text>
         
     <g transform="translate(70, 162)">
-      <rect width="18" height="18" rx="3.96" fill="#00ADD8" />
+      <rect width="18" height="18" rx="3.96" fill="#E34C26" />
       <rect width="18" height="18" rx="3.96" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="0.75" />
       <text x="9" y="12.959999999999999" text-anchor="middle"
         font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-        font-size="9.0" font-weight="800" fill="#FFFFFF">GO</text>
+        font-size="11.2" font-weight="800" fill="#FFFFFF">5</text>
     </g>
   
         <text x="100" y="176" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-          font-size="14" font-weight="700" fill="#14171A">agrilink</text>
+          font-size="14" font-weight="700" fill="#14171A">huffyyy</text>
         <text x="326" y="176" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-          font-size="13" fill="#68707A">No description provided</text>
+          font-size="13" fill="#68707A">My GIthub Profile</text>
         <text x="844" y="176" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
           font-size="12.5" font-weight="700" fill="#E34C26">★ 0</text>
         <line x1="36" y1="194" x2="844" y2="194" stroke="#E2DCC9" stroke-width="1" />
@@ -71,17 +71,17 @@
           font-size="12" fill="#68707A">04</text>
         
     <g transform="translate(70, 210)">
-      <rect width="18" height="18" rx="3.96" fill="#E34C26" />
+      <rect width="18" height="18" rx="3.96" fill="#00ADD8" />
       <rect width="18" height="18" rx="3.96" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="0.75" />
       <text x="9" y="12.959999999999999" text-anchor="middle"
         font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-        font-size="11.2" font-weight="800" fill="#FFFFFF">5</text>
+        font-size="9.0" font-weight="800" fill="#FFFFFF">GO</text>
     </g>
   
         <text x="100" y="224" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-          font-size="14" font-weight="700" fill="#14171A">huffyyy</text>
+          font-size="14" font-weight="700" fill="#14171A">Kuliah</text>
         <text x="326" y="224" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-          font-size="13" fill="#68707A">My GIthub Profile</text>
+          font-size="13" fill="#68707A">No description provided</text>
         <text x="844" y="224" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
           font-size="12.5" font-weight="700" fill="#E34C26">★ 0</text>
         <line x1="36" y1="242" x2="844" y2="242" stroke="#E2DCC9" stroke-width="1" />
@@ -90,15 +90,15 @@
           font-size="12" fill="#68707A">05</text>
         
     <g transform="translate(70, 258)">
-      <rect width="18" height="18" rx="3.96" fill="#00ADD8" />
+      <rect width="18" height="18" rx="3.96" fill="#3178C6" />
       <rect width="18" height="18" rx="3.96" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="0.75" />
       <text x="9" y="12.959999999999999" text-anchor="middle"
         font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-        font-size="9.0" font-weight="800" fill="#FFFFFF">GO</text>
+        font-size="9.0" font-weight="800" fill="#FFFFFF">TS</text>
     </g>
   
         <text x="100" y="272" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-          font-size="14" font-weight="700" fill="#14171A">Kuliah</text>
+          font-size="14" font-weight="700" fill="#14171A">health-assistant</text>
         <text x="326" y="272" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
           font-size="13" fill="#68707A">No description provided</text>
         <text x="844" y="272" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
@@ -109,15 +109,15 @@
           font-size="12" fill="#68707A">06</text>
         
     <g transform="translate(70, 306)">
-      <rect width="18" height="18" rx="3.96" fill="#3178C6" />
+      <rect width="18" height="18" rx="3.96" fill="#00ADD8" />
       <rect width="18" height="18" rx="3.96" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="0.75" />
       <text x="9" y="12.959999999999999" text-anchor="middle"
         font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-        font-size="9.0" font-weight="800" fill="#FFFFFF">TS</text>
+        font-size="9.0" font-weight="800" fill="#FFFFFF">GO</text>
     </g>
   
         <text x="100" y="320" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-          font-size="14" font-weight="700" fill="#14171A">health-assistant</text>
+          font-size="14" font-weight="700" fill="#14171A">Bootcamp</text>
         <text x="326" y="320" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
           font-size="13" fill="#68707A">No description provided</text>
         <text x="844" y="320" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
