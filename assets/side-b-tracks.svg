@@ -14,19 +14,19 @@
           font-size="12" fill="#68707A">01</text>
         
     <g transform="translate(70, 66)">
-      <rect width="18" height="18" rx="3.96" fill="#F1E05A" />
+      <rect width="18" height="18" rx="3.96" fill="#00ADD8" />
       <rect width="18" height="18" rx="3.96" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="0.75" />
       <text x="9" y="12.959999999999999" text-anchor="middle"
         font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-        font-size="9.0" font-weight="800" fill="#18181B">JS</text>
+        font-size="9.0" font-weight="800" fill="#FFFFFF">GO</text>
     </g>
   
         <text x="100" y="80" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-          font-size="14" font-weight="700" fill="#14171A">lms-frontend</text>
+          font-size="14" font-weight="700" fill="#14171A">agrilink</text>
         <text x="326" y="80" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-          font-size="13" fill="#68707A">A current user interface for a Learning Management…</text>
+          font-size="13" fill="#68707A">No description provided</text>
         <text x="844" y="80" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-          font-size="12.5" font-weight="700" fill="#E34C26">★ 1</text>
+          font-size="12.5" font-weight="700" fill="#E34C26">★ 2</text>
         <line x1="36" y1="98" x2="844" y2="98" stroke="#E2DCC9" stroke-width="1" />
       
         <text x="36" y="128" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
@@ -41,9 +41,9 @@
     </g>
   
         <text x="100" y="128" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-          font-size="14" font-weight="700" fill="#14171A">demo-fe-lms</text>
+          font-size="14" font-weight="700" fill="#14171A">lms-frontend</text>
         <text x="326" y="128" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-          font-size="13" fill="#68707A">A frontend-only demo of a Learning Management Syste…</text>
+          font-size="13" fill="#68707A">A current user interface for a Learning Management…</text>
         <text x="844" y="128" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
           font-size="12.5" font-weight="700" fill="#E34C26">★ 1</text>
         <line x1="36" y1="146" x2="844" y2="146" stroke="#E2DCC9" stroke-width="1" />
@@ -52,19 +52,19 @@
           font-size="12" fill="#68707A">03</text>
         
     <g transform="translate(70, 162)">
-      <rect width="18" height="18" rx="3.96" fill="#00ADD8" />
+      <rect width="18" height="18" rx="3.96" fill="#F1E05A" />
       <rect width="18" height="18" rx="3.96" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="0.75" />
       <text x="9" y="12.959999999999999" text-anchor="middle"
         font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-        font-size="9.0" font-weight="800" fill="#FFFFFF">GO</text>
+        font-size="9.0" font-weight="800" fill="#18181B">JS</text>
     </g>
   
         <text x="100" y="176" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-          font-size="14" font-weight="700" fill="#14171A">agrilink</text>
+          font-size="14" font-weight="700" fill="#14171A">demo-fe-lms</text>
         <text x="326" y="176" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-          font-size="13" fill="#68707A">No description provided</text>
+          font-size="13" fill="#68707A">A frontend-only demo of a Learning Management Syste…</text>
         <text x="844" y="176" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-          font-size="12.5" font-weight="700" fill="#E34C26">★ 0</text>
+          font-size="12.5" font-weight="700" fill="#E34C26">★ 1</text>
         <line x1="36" y1="194" x2="844" y2="194" stroke="#E2DCC9" stroke-width="1" />
       
         <text x="36" y="224" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
