@@ -1,19 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="362" viewBox="0 0 880 362" role="img" aria-label="Side B - The Tracks">
   <defs>
     <clipPath id="sideb-clip">
-      <rect width="880" height="362" rx="14" />
+      <rect width="880" height="362" rx="16" />
     </clipPath>
   </defs>
   <g clip-path="url(#sideb-clip)">
-    <rect width="880" height="362" fill="#F3EFE0" />
-    <rect width="880" height="34" fill="#E34C26" />
-    <text x="36" y="21.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-      font-size="11" font-weight="700" letter-spacing="1.8" fill="#FFFFFF">SIDE B  ·  THE TRACKS</text>
+    <rect width="880" height="362" fill="#181818" />
+    <rect width="880" height="38" fill="#131313" />
+    <line x1="0" y1="38" x2="880" y2="38" stroke="#262626" stroke-width="1" />
+    <circle cx="38" cy="19" r="3" fill="#FF4401" />
+    <text x="50" y="23" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+      font-size="11" font-weight="600" letter-spacing="1.8" fill="#9A9FA8">SIDE B  ·  THE TRACKS</text>
+    <text x="844" y="23" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+      font-size="10.5" letter-spacing="1.2" fill="#6E737C">REPOSITORIES</text>
     
-        <text x="36" y="80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-          font-size="12" fill="#68707A">01</text>
+        <text x="36" y="82" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+          font-size="12" fill="#FF4401">01</text>
         
-    <g transform="translate(70, 66)">
+    <g transform="translate(70, 68)">
       <rect width="18" height="18" rx="3.96" fill="#3178C6" />
       <rect width="18" height="18" rx="3.96" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="0.75" />
       <text x="9" y="12.959999999999999" text-anchor="middle"
@@ -21,18 +25,18 @@
         font-size="9.0" font-weight="800" fill="#FFFFFF">TS</text>
     </g>
   
-        <text x="100" y="80" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-          font-size="14" font-weight="700" fill="#14171A">agrilink</text>
-        <text x="326" y="80" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-          font-size="13" fill="#68707A">AI-assisted B2B horticulture supply chain for West…</text>
-        <text x="844" y="80" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-          font-size="12.5" font-weight="700" fill="#E34C26">★ 2</text>
-        <line x1="36" y1="98" x2="844" y2="98" stroke="#E2DCC9" stroke-width="1" />
+        <text x="100" y="82" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+          font-size="14" font-weight="600" fill="#EDEDED">agrilink</text>
+        <text x="326" y="82" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+          font-size="13" fill="#9A9FA8">AI-assisted B2B horticulture supply chain for West…</text>
+        <text x="844" y="82" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+          font-size="12" font-weight="600" fill="#FF4401">★ 2</text>
+        <line x1="36" y1="100" x2="844" y2="100" stroke="#262626" stroke-width="1" />
       
-        <text x="36" y="128" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-          font-size="12" fill="#68707A">02</text>
+        <text x="36" y="130" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+          font-size="12" fill="#6E737C">02</text>
         
-    <g transform="translate(70, 114)">
+    <g transform="translate(70, 116)">
       <rect width="18" height="18" rx="3.96" fill="#F1E05A" />
       <rect width="18" height="18" rx="3.96" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="0.75" />
       <text x="9" y="12.959999999999999" text-anchor="middle"
@@ -40,18 +44,18 @@
         font-size="9.0" font-weight="800" fill="#18181B">JS</text>
     </g>
   
-        <text x="100" y="128" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-          font-size="14" font-weight="700" fill="#14171A">lms-demo</text>
-        <text x="326" y="128" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-          font-size="13" fill="#68707A">Client-side LMS built with React, Vite, and Tailwin…</text>
-        <text x="844" y="128" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-          font-size="12.5" font-weight="700" fill="#E34C26">★ 1</text>
-        <line x1="36" y1="146" x2="844" y2="146" stroke="#E2DCC9" stroke-width="1" />
+        <text x="100" y="130" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+          font-size="14" font-weight="600" fill="#EDEDED">lms-demo</text>
+        <text x="326" y="130" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+          font-size="13" fill="#9A9FA8">Client-side LMS built with React, Vite, and Tailwin…</text>
+        <text x="844" y="130" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+          font-size="12" font-weight="600" fill="#FF4401">★ 1</text>
+        <line x1="36" y1="148" x2="844" y2="148" stroke="#262626" stroke-width="1" />
       
-        <text x="36" y="176" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-          font-size="12" fill="#68707A">03</text>
+        <text x="36" y="178" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+          font-size="12" fill="#6E737C">03</text>
         
-    <g transform="translate(70, 162)">
+    <g transform="translate(70, 164)">
       <rect width="18" height="18" rx="3.96" fill="#FF5A03" />
       <rect width="18" height="18" rx="3.96" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="0.75" />
       <text x="9" y="12.959999999999999" text-anchor="middle"
@@ -59,18 +63,18 @@
         font-size="9.0" font-weight="800" fill="#FFFFFF">AS</text>
     </g>
   
-        <text x="100" y="176" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-          font-size="14" font-weight="700" fill="#14171A">portofolio</text>
-        <text x="326" y="176" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-          font-size="13" fill="#68707A">No description provided</text>
-        <text x="844" y="176" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-          font-size="12.5" font-weight="700" fill="#E34C26">★ 0</text>
-        <line x1="36" y1="194" x2="844" y2="194" stroke="#E2DCC9" stroke-width="1" />
+        <text x="100" y="178" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+          font-size="14" font-weight="600" fill="#EDEDED">portofolio</text>
+        <text x="326" y="178" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+          font-size="13" fill="#9A9FA8">my portofolio web</text>
+        <text x="844" y="178" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+          font-size="12" font-weight="400" fill="#6E737C">★ 0</text>
+        <line x1="36" y1="196" x2="844" y2="196" stroke="#262626" stroke-width="1" />
       
-        <text x="36" y="224" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-          font-size="12" fill="#68707A">04</text>
+        <text x="36" y="226" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+          font-size="12" fill="#6E737C">04</text>
         
-    <g transform="translate(70, 210)">
+    <g transform="translate(70, 212)">
       <rect width="18" height="18" rx="3.96" fill="#3178C6" />
       <rect width="18" height="18" rx="3.96" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="0.75" />
       <text x="9" y="12.959999999999999" text-anchor="middle"
@@ -78,18 +82,18 @@
         font-size="9.0" font-weight="800" fill="#FFFFFF">TS</text>
     </g>
   
-        <text x="100" y="224" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-          font-size="14" font-weight="700" fill="#14171A">self-order-demo</text>
-        <text x="326" y="224" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-          font-size="13" fill="#68707A">Self-order web app for restaurants. Customers brows…</text>
-        <text x="844" y="224" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-          font-size="12.5" font-weight="700" fill="#E34C26">★ 0</text>
-        <line x1="36" y1="242" x2="844" y2="242" stroke="#E2DCC9" stroke-width="1" />
+        <text x="100" y="226" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+          font-size="14" font-weight="600" fill="#EDEDED">self-order-demo</text>
+        <text x="326" y="226" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+          font-size="13" fill="#9A9FA8">Self-order web app for restaurants. Customers brows…</text>
+        <text x="844" y="226" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+          font-size="12" font-weight="400" fill="#6E737C">★ 0</text>
+        <line x1="36" y1="244" x2="844" y2="244" stroke="#262626" stroke-width="1" />
       
-        <text x="36" y="272" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-          font-size="12" fill="#68707A">05</text>
+        <text x="36" y="274" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+          font-size="12" fill="#6E737C">05</text>
         
-    <g transform="translate(70, 258)">
+    <g transform="translate(70, 260)">
       <rect width="18" height="18" rx="3.96" fill="#00ADD8" />
       <rect width="18" height="18" rx="3.96" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="0.75" />
       <text x="9" y="12.959999999999999" text-anchor="middle"
@@ -97,18 +101,18 @@
         font-size="9.0" font-weight="800" fill="#FFFFFF">GO</text>
     </g>
   
-        <text x="100" y="272" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-          font-size="14" font-weight="700" fill="#14171A">gacha-game-rpg</text>
-        <text x="326" y="272" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-          font-size="13" fill="#68707A">tugas proyek mata kuliah bkpp</text>
-        <text x="844" y="272" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-          font-size="12.5" font-weight="700" fill="#E34C26">★ 0</text>
-        <line x1="36" y1="290" x2="844" y2="290" stroke="#E2DCC9" stroke-width="1" />
+        <text x="100" y="274" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+          font-size="14" font-weight="600" fill="#EDEDED">gacha-game-rpg</text>
+        <text x="326" y="274" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+          font-size="13" fill="#9A9FA8">tugas proyek mata kuliah bkpp</text>
+        <text x="844" y="274" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+          font-size="12" font-weight="400" fill="#6E737C">★ 0</text>
+        <line x1="36" y1="292" x2="844" y2="292" stroke="#262626" stroke-width="1" />
       
-        <text x="36" y="320" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-          font-size="12" fill="#68707A">06</text>
+        <text x="36" y="322" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+          font-size="12" fill="#6E737C">06</text>
         
-    <g transform="translate(70, 306)">
+    <g transform="translate(70, 308)">
       <rect width="18" height="18" rx="3.96" fill="#00ADD8" />
       <rect width="18" height="18" rx="3.96" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="0.75" />
       <text x="9" y="12.959999999999999" text-anchor="middle"
@@ -116,13 +120,14 @@
         font-size="9.0" font-weight="800" fill="#FFFFFF">GO</text>
     </g>
   
-        <text x="100" y="320" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-          font-size="14" font-weight="700" fill="#14171A">logsieve</text>
-        <text x="326" y="320" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-          font-size="13" fill="#68707A">Zero-dependency Go CLI for read-only Nginx log fore…</text>
-        <text x="844" y="320" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-          font-size="12.5" font-weight="700" fill="#E34C26">★ 0</text>
+        <text x="100" y="322" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+          font-size="14" font-weight="600" fill="#EDEDED">logsieve</text>
+        <text x="326" y="322" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+          font-size="13" fill="#9A9FA8">Zero-dependency Go CLI for read-only Nginx log fore…</text>
+        <text x="844" y="322" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+          font-size="12" font-weight="400" fill="#6E737C">★ 0</text>
         
       
   </g>
+  <rect x="0.5" y="0.5" width="879" height="361" rx="16" fill="none" stroke="#262626" stroke-width="1" />
 </svg>

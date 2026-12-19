@@ -6,7 +6,9 @@
 
 <br />
 
-<img src="./assets/liner-notes.svg" alt="Liner Notes — Husnul" width="100%" />
+<a href="https://husnulfikri.my.id">
+  <img src="./assets/liner-notes.svg" alt="Liner Notes — Husnul (husnulfikri.my.id)" width="100%" />
+</a>
 
 <br />
 

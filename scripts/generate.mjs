@@ -2,7 +2,8 @@
 /**
  * Dynamic GitHub Profile Mixtape Generator for @husnulfk
  * Fetches live profile, repositories, language stats, and contribution calendar,
- * derives the entire UI palette from the user's #1 most-used programming language,
+ * styles all 5 SVG cards with the anodized dark palette from husnulfikri.my.id
+ * (#101010 canvas, #181818 surface, #262626 border, #EDEDED ink, #FF4401 accent),
  * and outputs 5 crisp SVG cards + README.md.
  *
  * Zero external npm dependencies (uses Node.js 18+ built-in fetch).
@@ -103,46 +104,53 @@ function relativeLuminance(hex) {
   return 0.2126 * srgb[0] + 0.7152 * srgb[1] + 0.0722 * srgb[2];
 }
 
+const PORTFOLIO_URL = "https://husnulfikri.my.id";
+const PORTFOLIO_HOST = "husnulfikri.my.id";
+
+// Typography stacks matching husnulfikri.my.id (Newsreader -> Georgia fallback, Inter, IBM Plex Mono)
+const FONT_SERIF = "Georgia, Cambria, 'Times New Roman', Times, serif";
+const FONT_SANS = "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+const FONT_MONO = "'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
+
 function buildTheme(topLanguage) {
-  const rawPrimary = LANG_COLORS[topLanguage] || DEFAULT_LANG_COLOR;
-  const lum = relativeLuminance(rawPrimary);
-  const isLightPrimary = lum > 0.42;
+  // Exact dark mode tokens from E:\Panasea\FullStack\portofolio\src\styles\global.css
+  const accent = "#FF4401";
+  const canvas = "#101010";
+  const surface = "#181818";
+  const surfaceHover = "#1E1E1E";
+  const surfaceInset = "#131313";
+  const borderSubtle = "#262626";
+  const borderStrong = "#333333";
 
   return {
     language: topLanguage || "Code",
-    primary: rawPrimary,
-    // Header text on top of primary bar (guarantees >= 4.5:1 WCAG contrast)
-    onPrimary: isLightPrimary ? "#272318" : "#FFFFFF",
-    // Deeper accent readable on cream paper (#F3EFE0)
-    accentOnCream: isLightPrimary ? mixHex(rawPrimary, "#3A3108", 0.42) : rawPrimary,
-    // Soft/mid/deep bar tones on cream card
-    barCreamLow: mixHex(rawPrimary, "#F3EFE0", 0.52),
-    barCreamMid: rawPrimary,
-    barCreamHigh: isLightPrimary ? mixHex(rawPrimary, "#4A3F0B", 0.35) : mixHex(rawPrimary, "#0D1117", 0.25),
-    // Equalizer bar tones on dark canvas (#0D1117)
-    barDarkZero: "#252B35",
-    barDarkLow: mixHex(rawPrimary, "#161B22", 0.58),
-    barDarkMid: mixHex(rawPrimary, "#161B22", 0.28),
-    barDarkHigh: rawPrimary,
-    // Avatar ring
-    ringColor: isLightPrimary ? mixHex(rawPrimary, "#4A3F0B", 0.28) : rawPrimary,
-    // Surface tokens
-    darkBg: "#0D1117",
-    shellBg: "#1A1F29",
-    shellBorder: "#2B3240",
-    creamBg: "#F3EFE0",
-    creamDivider: "#E2DCC9",
-    creamSlotEmpty: "#DFD9C7",
-    inkDark: "#14171A",
-    inkBody: "#3B424A",
-    inkMuted: "#68707A",
+    accent,
+    accentSoft: "rgba(255, 68, 1, 0.10)",
+    accentBorder: "rgba(255, 68, 1, 0.35)",
+    // Monochromatic obsidian-to-signal-orange equalizer scale
+    barZero: "#242424",
+    barLow: mixHex(accent, surfaceInset, 0.68),
+    barMid: mixHex(accent, surfaceInset, 0.34),
+    barHigh: accent,
+    // Surface & border tokens
+    canvas,
+    surface,
+    surfaceHover,
+    surfaceInset,
+    borderSubtle,
+    borderStrong,
+    slotEmpty: "#232323",
+    // Typography ink tokens
+    inkPrimary: "#EDEDED",
+    inkSecondary: "#9A9FA8",
+    inkMuted: "#6E737C",
   };
 }
 
 function langBarColor(lang) {
-  const hex = LANG_COLORS[lang] || "#8B949E";
-  // Slightly deepen very bright colors (like JS yellow) so segmented bars look rich on cream
-  return relativeLuminance(hex) > 0.55 ? mixHex(hex, "#4A3F0B", 0.32) : hex;
+  const hex = LANG_COLORS[lang] || "#9A9FA8";
+  // Lift very dark Linguist colors (e.g. Lua, C, Ruby) so segmented bars stay legible on #181818
+  return relativeLuminance(hex) < 0.08 ? mixHex(hex, "#EDEDED", 0.35) : hex;
 }
 
 // ---------------------------------------------------------------------------
@@ -546,39 +554,39 @@ function generateHeroCassetteSvg(data, theme) {
         const y1 = (cy + Math.sin(rad) * 4.5).toFixed(2);
         const x2 = (cx + Math.cos(rad) * 10.5).toFixed(2);
         const y2 = (cy + Math.sin(rad) * 10.5).toFixed(2);
-        return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#F3EFE0" stroke-width="2.2" stroke-linecap="round" />`;
+        return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${theme.inkPrimary}" stroke-width="2" stroke-linecap="round" opacity="0.85" />`;
       })
       .join("");
     return `
-      <circle cx="${cx}" cy="${cy}" r="14" fill="#322721" stroke="#4D3E35" stroke-width="1.2" />
-      <circle cx="${cx}" cy="${cy}" r="10.5" fill="#1C1612" />
+      <circle cx="${cx}" cy="${cy}" r="14" fill="${theme.surfaceHover}" stroke="${theme.borderStrong}" stroke-width="1.2" />
+      <circle cx="${cx}" cy="${cy}" r="10.5" fill="${theme.canvas}" />
       <g class="reel-spin" style="transform-origin: ${cx}px ${cy}px;">
         ${spokes}
       </g>
-      <circle cx="${cx}" cy="${cy}" r="3.6" fill="#F3EFE0" />
+      <circle cx="${cx}" cy="${cy}" r="3.4" fill="${theme.accent}" />
     `;
   };
 
   // Tracklist rows (right side)
   const trackRows = topTracks
     .map((repo, idx) => {
-      const y = 66 + idx * 28;
+      const y = 68 + idx * 28;
       const num = String(idx + 1).padStart(2, "0");
       const isPlaying = idx === 0;
-      const playingIndicator = isPlaying
-        ? `<rect x="478" y="${y - 9}" width="2.8" height="11" rx="1" fill="${theme.primary}" />
-           <rect x="483" y="${y - 9}" width="2.8" height="11" rx="1" fill="${theme.primary}" />`
+      const activeHighlight = isPlaying
+        ? `<rect x="474" y="${y - 17}" width="374" height="24" rx="6" fill="${theme.accentSoft}" />
+           <rect x="474" y="${y - 17}" width="2.5" height="24" rx="1.25" fill="${theme.accent}" />`
         : "";
       const lang = repo.language || theme.language;
       return `
-        ${playingIndicator}
-        <text x="494" y="${y}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-          font-size="11.5" fill="${isPlaying ? theme.primary : "#7D8590"}">${num}</text>
-        ${renderLangIcon(lang, 520, y - 12.5, 16)}
-        <text x="546" y="${y}" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-          font-size="13" font-weight="${isPlaying ? "700" : "600"}" fill="${isPlaying ? "#FFFFFF" : "#E6EDF3"}">${esc(truncate(repo.name, 26))}</text>
-        <text x="842" y="${y}" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-          font-size="11.5" fill="#8B949E">★ ${repo.stargazers_count || 0}</text>
+        ${activeHighlight}
+        <text x="488" y="${y}" font-family="${FONT_MONO}"
+          font-size="11.5" font-weight="${isPlaying ? "600" : "400"}" fill="${isPlaying ? theme.accent : theme.inkMuted}">${num}</text>
+        ${renderLangIcon(lang, 514, y - 12.5, 16)}
+        <text x="540" y="${y}" font-family="${FONT_SANS}"
+          font-size="13" font-weight="${isPlaying ? "600" : "500"}" fill="${isPlaying ? theme.inkPrimary : theme.inkSecondary}">${esc(truncate(repo.name, 26))}</text>
+        <text x="840" y="${y}" text-anchor="end" font-family="${FONT_MONO}"
+          font-size="11.5" fill="${isPlaying ? theme.accent : theme.inkMuted}">★ ${repo.stargazers_count || 0}</text>
       `;
     })
     .join("");
@@ -588,7 +596,7 @@ function generateHeroCassetteSvg(data, theme) {
   const maxWeek = Math.max(1, ...weeks);
   const eqStartX = 36;
   const eqBaseY = 376;
-  const eqMaxH = 68;
+  const eqMaxH = 66;
   const barW = 11.8;
   const barGap = 3.85;
 
@@ -602,12 +610,12 @@ function generateHeroCassetteSvg(data, theme) {
       const y = (eqBaseY - h).toFixed(2);
       const fill =
         count === 0
-          ? theme.barDarkZero
+          ? theme.barZero
           : ratio > 0.65
-          ? theme.barDarkHigh
+          ? theme.barHigh
           : ratio > 0.25
-          ? theme.barDarkMid
-          : theme.barDarkLow;
+          ? theme.barMid
+          : theme.barLow;
       const animClass = count === 0 ? "eq-bar-idle" : "eq-bar-active";
       const dur = (1.1 + ((i * 7) % 9) * 0.12).toFixed(2);
       const delay = (((i * 13) % 17) * -0.11).toFixed(2);
@@ -616,8 +624,8 @@ function generateHeroCassetteSvg(data, theme) {
     .join("");
 
   const avatarMarkup = data.user.avatarDataUri
-    ? `<image href="${data.user.avatarDataUri}" x="360" y="84" width="52" height="52" clip-path="url(#hero-avatar-clip)" preserveAspectRatio="xMidYMid slice" />`
-    : `<circle cx="386" cy="110" r="26" fill="${theme.primary}" />`;
+    ? `<image href="${data.user.avatarDataUri}" x="360" y="86" width="50" height="50" clip-path="url(#hero-avatar-clip)" preserveAspectRatio="xMidYMid slice" />`
+    : `<circle cx="385" cy="111" r="25" fill="${theme.accent}" />`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(data.user.name)} GitHub Mixtape Hero">
   <style>
@@ -628,12 +636,16 @@ function generateHeroCassetteSvg(data, theme) {
       75% { transform: scaleY(0.65); }
     }
     @keyframes eqIdle {
-      0%, 100% { transform: scaleY(1); opacity: 0.75; }
-      50% { transform: scaleY(1.85); opacity: 1; }
+      0%, 100% { transform: scaleY(1); opacity: 0.7; }
+      50% { transform: scaleY(1.8); opacity: 1; }
     }
     @keyframes reelRotate {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
+    }
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
     }
     .eq-bar-active {
       animation: eqBounce 1.4s ease-in-out infinite;
@@ -644,84 +656,92 @@ function generateHeroCassetteSvg(data, theme) {
     .reel-spin {
       animation: reelRotate 6s linear infinite;
     }
+    .status-dot {
+      animation: dotPulse 2.4s ease-in-out infinite;
+    }
     @media (prefers-reduced-motion: reduce) {
-      .eq-bar-active, .eq-bar-idle, .reel-spin { animation: none; }
+      .eq-bar-active, .eq-bar-idle, .reel-spin, .status-dot { animation: none; }
     }
   </style>
   <defs>
     <clipPath id="hero-avatar-clip">
-      <circle cx="386" cy="110" r="26" />
+      <circle cx="385" cy="111" r="25" />
     </clipPath>
     <clipPath id="cassette-label-clip">
-      <rect x="60" y="50" width="368" height="142" rx="8" />
+      <rect x="56" y="48" width="372" height="146" rx="10" />
     </clipPath>
   </defs>
 
-  <!-- Canvas -->
-  <rect width="${W}" height="${H}" rx="16" fill="${theme.darkBg}" />
+  <!-- Obsidian Canvas -->
+  <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="16" fill="${theme.canvas}" stroke="${theme.borderSubtle}" stroke-width="1" />
 
-  <!-- Cassette Outer Shell -->
-  <rect x="36" y="28" width="416" height="258" rx="14" fill="${theme.shellBg}" stroke="${theme.shellBorder}" stroke-width="1.5" />
+  <!-- Cassette Outer Shell (Bento Card Surface) -->
+  <rect x="34" y="28" width="416" height="258" rx="14" fill="${theme.surface}" stroke="${theme.borderSubtle}" stroke-width="1" />
 
-  <!-- Cassette Cream Label -->
+  <!-- Cassette Anodized Dark Label -->
   <g clip-path="url(#cassette-label-clip)">
-    <rect x="60" y="50" width="368" height="142" fill="${theme.creamBg}" />
-    <!-- Top Dynamic Language Color Strip -->
-    <rect x="60" y="50" width="368" height="26" fill="${theme.primary}" />
-    ${renderLangIcon(theme.language, 72, 55, 16)}
-    <text x="96" y="67" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-      font-size="10.5" font-weight="700" letter-spacing="1.4" fill="${theme.onPrimary}">SIDE A  ·  ${esc(theme.language.toUpperCase())}</text>
+    <rect x="56" y="48" width="372" height="146" fill="${theme.surfaceInset}" />
+    <!-- Top Hairline Accent + Mono Header Strip -->
+    <rect x="56" y="48" width="372" height="2.5" fill="${theme.accent}" />
+    <rect x="56" y="50.5" width="372" height="26.5" fill="${theme.surface}" />
+    <line x1="56" y1="77" x2="428" y2="77" stroke="${theme.borderSubtle}" stroke-width="1" />
+    <circle cx="71" cy="63.5" r="3" fill="${theme.accent}" />
+    <text x="82" y="67.5" font-family="${FONT_MONO}"
+      font-size="10" font-weight="600" letter-spacing="1.4" fill="${theme.inkSecondary}">SIDE A  ·  ${esc(theme.language.toUpperCase())}</text>
+    ${renderLangIcon(theme.language, 400, 56, 15)}
 
-    <!-- User Name & Subtitle -->
-    <text x="74" y="106" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-      font-size="22" font-weight="800" fill="${theme.inkDark}">${esc(truncate(data.user.name, 20))}</text>
-    <text x="74" y="125" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-      font-size="12" fill="${theme.inkMuted}">Greatest hits, ${year}</text>
+    <!-- User Name (Portfolio Serif) & Subtitle -->
+    <text x="72" y="109" font-family="${FONT_SERIF}"
+      font-size="24" font-weight="400" letter-spacing="-0.4" fill="${theme.inkPrimary}">${esc(truncate(data.user.name, 20))}</text>
+    <text x="72" y="128" font-family="${FONT_SANS}"
+      font-size="12" fill="${theme.inkSecondary}">Greatest hits, ${year}</text>
 
     <!-- Avatar -->
-    <circle cx="386" cy="110" r="28" fill="#FFFFFF" />
+    <circle cx="385" cy="111" r="26.5" fill="${theme.surface}" />
     ${avatarMarkup}
-    <circle cx="386" cy="110" r="26.5" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="1" />
+    <circle cx="385" cy="111" r="25.5" fill="none" stroke="${theme.borderStrong}" stroke-width="1.25" />
 
     <!-- Magnetic Tape Window -->
-    <rect x="114" y="138" width="260" height="44" rx="22" fill="#231C18" stroke="#3D322B" stroke-width="1.2" />
-    <rect x="164" y="148" width="160" height="24" rx="4" fill="#17120F" />
-    <rect x="172" y="156" width="144" height="8" rx="2" fill="#2B221D" />
-    ${renderReel(146, 160)}
-    ${renderReel(342, 160)}
+    <rect x="112" y="141" width="260" height="44" rx="22" fill="${theme.canvas}" stroke="${theme.borderSubtle}" stroke-width="1.2" />
+    <rect x="162" y="151" width="160" height="24" rx="4" fill="#0A0A0A" stroke="${theme.borderSubtle}" stroke-width="0.75" />
+    <rect x="170" y="159" width="144" height="8" rx="2" fill="${theme.surfaceHover}" />
+    ${renderReel(144, 163)}
+    ${renderReel(340, 163)}
   </g>
+  <rect x="56" y="48" width="372" height="146" rx="10" fill="none" stroke="${theme.borderSubtle}" stroke-width="1" />
 
   <!-- Now Playing Bar -->
-  <polygon points="72,213 79,217.5 72,222" fill="#4ADE80" />
-  <text x="86" y="221" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-    font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#4ADE80">NOW PLAYING</text>
+  <circle class="status-dot" cx="72" cy="216.5" r="3" fill="${theme.accent}" />
+  <text x="82" y="220" font-family="${FONT_MONO}"
+    font-size="9.5" font-weight="600" letter-spacing="1.4" fill="${theme.accent}">NOW PLAYING</text>
 
-  <text x="72" y="241" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-    font-size="13.5" font-weight="700" fill="#F0F6FC">${esc(truncate(nowPlaying.name, 24))}</text>
-  <text x="416" y="241" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-    font-size="11" fill="#8B949E">★ ${nowPlaying.stargazers_count || 0}  ·  ${esc(nowPlayingLang)}</text>
+  <text x="68" y="241" font-family="${FONT_SANS}"
+    font-size="13.5" font-weight="600" fill="${theme.inkPrimary}">${esc(truncate(nowPlaying.name, 24))}</text>
+  <text x="416" y="241" text-anchor="end" font-family="${FONT_MONO}"
+    font-size="11" fill="${theme.inkMuted}">★ ${nowPlaying.stargazers_count || 0}  ·  ${esc(nowPlayingLang)}</text>
 
   <!-- Progress Bar -->
-  <rect x="72" y="250" width="344" height="3.5" rx="1.75" fill="#2B3240" />
-  <rect x="72" y="250" width="154" height="3.5" rx="1.75" fill="${theme.primary}" />
+  <rect x="68" y="250" width="348" height="3.5" rx="1.75" fill="${theme.borderSubtle}" />
+  <rect x="68" y="250" width="156" height="3.5" rx="1.75" fill="${theme.accent}" />
 
   <!-- Cassette Capstan / Screw Holes -->
-  <circle cx="116" cy="270" r="5" fill="#11151C" stroke="#252C38" stroke-width="1" />
-  <circle cx="200" cy="270" r="5" fill="#11151C" stroke="#252C38" stroke-width="1" />
-  <circle cx="288" cy="270" r="5" fill="#11151C" stroke="#252C38" stroke-width="1" />
-  <circle cx="372" cy="270" r="5" fill="#11151C" stroke="#252C38" stroke-width="1" />
+  <circle cx="114" cy="270" r="4.5" fill="${theme.canvas}" stroke="${theme.borderSubtle}" stroke-width="1" />
+  <circle cx="198" cy="270" r="4.5" fill="${theme.canvas}" stroke="${theme.borderSubtle}" stroke-width="1" />
+  <circle cx="286" cy="270" r="4.5" fill="${theme.canvas}" stroke="${theme.borderSubtle}" stroke-width="1" />
+  <circle cx="370" cy="270" r="4.5" fill="${theme.canvas}" stroke="${theme.borderSubtle}" stroke-width="1" />
 
   <!-- Right Panel: Tracklist -->
-  <text x="494" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-    font-size="10.5" font-weight="700" letter-spacing="1.8" fill="#8B949E">TRACKLIST</text>
+  <text x="488" y="42" font-family="${FONT_MONO}"
+    font-size="10.5" font-weight="600" letter-spacing="1.8" fill="${theme.inkMuted}">TRACKLIST</text>
+  <line x1="474" y1="50" x2="848" y2="50" stroke="${theme.borderSubtle}" stroke-width="1" />
   ${trackRows}
 
   <!-- Bottom 52-Week Contribution Equalizer -->
   ${eqBars}
-  <text x="36" y="398" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-    font-size="10.5" fill="#7D8590">equalizer: 52 weeks of contributions  ·  ${data.contributions.total} total</text>
-  <text x="844" y="398" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-    font-size="10.5" fill="#6E7681">@${esc(data.user.login)}</text>
+  <text x="36" y="398" font-family="${FONT_MONO}"
+    font-size="10.5" fill="${theme.inkMuted}">equalizer: 52 weeks of contributions  ·  ${data.contributions.total} total</text>
+  <text x="844" y="398" text-anchor="end" font-family="${FONT_MONO}"
+    font-size="10.5" fill="${theme.inkMuted}">${PORTFOLIO_HOST}  ·  @${esc(data.user.login)}</text>
 </svg>`;
 }
 
@@ -748,45 +768,51 @@ function generateLinerNotesSvg(data, theme) {
   statsItems.push(`★ ${data.user.totalStars} stars`);
 
   const avatarMarkup = data.user.avatarDataUri
-    ? `<image href="${data.user.avatarDataUri}" x="720" y="66" width="112" height="112" clip-path="url(#liner-avatar-clip)" preserveAspectRatio="xMidYMid slice" />`
-    : `<circle cx="776" cy="122" r="56" fill="${theme.primary}" />`;
+    ? `<image href="${data.user.avatarDataUri}" x="720" y="70" width="110" height="110" clip-path="url(#liner-avatar-clip)" preserveAspectRatio="xMidYMid slice" />`
+    : `<circle cx="775" cy="125" r="55" fill="${theme.accent}" />`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Liner Notes - ${esc(data.user.name)}">
   <defs>
     <clipPath id="liner-card-clip">
-      <rect width="${W}" height="${H}" rx="14" />
+      <rect width="${W}" height="${H}" rx="16" />
     </clipPath>
     <clipPath id="liner-avatar-clip">
-      <circle cx="776" cy="122" r="56" />
+      <circle cx="775" cy="125" r="55" />
     </clipPath>
   </defs>
 
   <g clip-path="url(#liner-card-clip)">
-    <rect width="${W}" height="${H}" fill="${theme.creamBg}" />
-    <!-- Top Accent Header -->
-    <rect width="${W}" height="34" fill="${theme.primary}" />
-    <text x="36" y="21.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-      font-size="11" font-weight="700" letter-spacing="1.8" fill="${theme.onPrimary}">LINER NOTES</text>
+    <rect width="${W}" height="${H}" fill="${theme.surface}" />
+    <!-- Inset Header Strip -->
+    <rect width="${W}" height="38" fill="${theme.surfaceInset}" />
+    <line x1="0" y1="38" x2="${W}" y2="38" stroke="${theme.borderSubtle}" stroke-width="1" />
+    <circle cx="38" cy="19" r="3" fill="${theme.accent}" />
+    <text x="50" y="23" font-family="${FONT_MONO}"
+      font-size="11" font-weight="600" letter-spacing="1.8" fill="${theme.inkSecondary}">LINER NOTES</text>
+    <text x="${W - 36}" y="23" text-anchor="end" font-family="${FONT_MONO}"
+      font-size="11" fill="${theme.inkMuted}">${PORTFOLIO_HOST} ↗</text>
 
     <!-- Bio Content -->
-    <text x="36" y="84" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-      font-size="28" font-weight="800" fill="${theme.inkDark}">${esc(data.user.name)}</text>
+    <text x="36" y="88" font-family="${FONT_SERIF}"
+      font-size="30" font-weight="400" letter-spacing="-0.5" fill="${theme.inkPrimary}">${esc(data.user.name)}</text>
 
     ${bioLines
       .map(
         (line, i) => `
-    <text x="36" y="${116 + i * 22}" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-      font-size="14.5" fill="${theme.inkBody}">${esc(line)}</text>`
+    <text x="36" y="${120 + i * 22}" font-family="${FONT_SANS}"
+      font-size="14.5" fill="${theme.inkSecondary}">${esc(line)}</text>`
       )
       .join("")}
 
-    <text x="36" y="182" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    <text x="36" y="186" font-family="${FONT_MONO}"
       font-size="12" fill="${theme.inkMuted}">${esc(statsItems.join("  ·  "))}</text>
 
     <!-- Circular Avatar -->
+    <circle cx="775" cy="125" r="58" fill="${theme.surfaceInset}" stroke="${theme.borderSubtle}" stroke-width="1" />
     ${avatarMarkup}
-    <circle cx="776" cy="122" r="56" fill="none" stroke="${theme.ringColor}" stroke-width="3" />
+    <circle cx="775" cy="125" r="55" fill="none" stroke="${theme.borderStrong}" stroke-width="1.5" />
   </g>
+  <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="16" fill="none" stroke="${theme.borderSubtle}" stroke-width="1" />
 </svg>`;
 }
 
@@ -794,31 +820,32 @@ function generateSideBTracksSvg(data, theme) {
   const tracks = data.tracks.slice(0, 6);
   const W = 880;
   const rowH = 48;
-  const topPad = 52;
-  const H = topPad + Math.max(1, tracks.length) * rowH + 22;
+  const topPad = 56;
+  const H = topPad + Math.max(1, tracks.length) * rowH + 18;
 
   const rows = tracks
     .map((repo, idx) => {
-      const y = topPad + idx * rowH + 28;
+      const y = topPad + idx * rowH + 26;
       const num = String(idx + 1).padStart(2, "0");
       const lang = repo.language || theme.language;
       const desc = repo.description
         ? truncate(repo.description, 52)
         : "No description provided";
+      const hasStars = (repo.stargazers_count || 0) > 0;
       const divider =
         idx < tracks.length - 1
-          ? `<line x1="36" y1="${y + 18}" x2="${W - 36}" y2="${y + 18}" stroke="${theme.creamDivider}" stroke-width="1" />`
+          ? `<line x1="36" y1="${y + 18}" x2="${W - 36}" y2="${y + 18}" stroke="${theme.borderSubtle}" stroke-width="1" />`
           : "";
       return `
-        <text x="36" y="${y}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-          font-size="12" fill="${theme.inkMuted}">${num}</text>
+        <text x="36" y="${y}" font-family="${FONT_MONO}"
+          font-size="12" fill="${idx === 0 ? theme.accent : theme.inkMuted}">${num}</text>
         ${renderLangIcon(lang, 70, y - 14, 18)}
-        <text x="100" y="${y}" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-          font-size="14" font-weight="700" fill="${theme.inkDark}">${esc(truncate(repo.name, 24))}</text>
-        <text x="326" y="${y}" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-          font-size="13" fill="${theme.inkMuted}">${esc(desc)}</text>
-        <text x="${W - 36}" y="${y}" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-          font-size="12.5" font-weight="700" fill="${theme.accentOnCream}">★ ${repo.stargazers_count || 0}</text>
+        <text x="100" y="${y}" font-family="${FONT_SANS}"
+          font-size="14" font-weight="600" fill="${theme.inkPrimary}">${esc(truncate(repo.name, 24))}</text>
+        <text x="326" y="${y}" font-family="${FONT_SANS}"
+          font-size="13" fill="${theme.inkSecondary}">${esc(desc)}</text>
+        <text x="${W - 36}" y="${y}" text-anchor="end" font-family="${FONT_MONO}"
+          font-size="12" font-weight="${hasStars ? "600" : "400"}" fill="${hasStars ? theme.accent : theme.inkMuted}">★ ${repo.stargazers_count || 0}</text>
         ${divider}
       `;
     })
@@ -827,16 +854,21 @@ function generateSideBTracksSvg(data, theme) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Side B - The Tracks">
   <defs>
     <clipPath id="sideb-clip">
-      <rect width="${W}" height="${H}" rx="14" />
+      <rect width="${W}" height="${H}" rx="16" />
     </clipPath>
   </defs>
   <g clip-path="url(#sideb-clip)">
-    <rect width="${W}" height="${H}" fill="${theme.creamBg}" />
-    <rect width="${W}" height="34" fill="${theme.primary}" />
-    <text x="36" y="21.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-      font-size="11" font-weight="700" letter-spacing="1.8" fill="${theme.onPrimary}">SIDE B  ·  THE TRACKS</text>
+    <rect width="${W}" height="${H}" fill="${theme.surface}" />
+    <rect width="${W}" height="38" fill="${theme.surfaceInset}" />
+    <line x1="0" y1="38" x2="${W}" y2="38" stroke="${theme.borderSubtle}" stroke-width="1" />
+    <circle cx="38" cy="19" r="3" fill="${theme.accent}" />
+    <text x="50" y="23" font-family="${FONT_MONO}"
+      font-size="11" font-weight="600" letter-spacing="1.8" fill="${theme.inkSecondary}">SIDE B  ·  THE TRACKS</text>
+    <text x="${W - 36}" y="23" text-anchor="end" font-family="${FONT_MONO}"
+      font-size="10.5" letter-spacing="1.2" fill="${theme.inkMuted}">REPOSITORIES</text>
     ${rows}
   </g>
+  <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="16" fill="none" stroke="${theme.borderSubtle}" stroke-width="1" />
 </svg>`;
 }
 
@@ -844,7 +876,7 @@ function generateGenresSvg(data, theme) {
   const langs = data.languages.slice(0, 5);
   const W = 880;
   const rowH = 36;
-  const startY = 66;
+  const startY = 68;
   const H = startY + Math.max(1, langs.length) * rowH + 22;
 
   const totalSlots = 25;
@@ -864,17 +896,17 @@ function generateGenresSvg(data, theme) {
 
       const slots = Array.from({ length: totalSlots }, (_, s) => {
         const sx = barStartX + s * (slotW + slotGap);
-        const fill = s < filledCount ? barColor : theme.creamSlotEmpty;
+        const fill = s < filledCount ? barColor : theme.slotEmpty;
         return `<rect x="${sx}" y="${y - 13}" width="${slotW}" height="${slotH}" rx="3" fill="${fill}" />`;
       }).join("");
 
       return `
         ${renderLangIcon(lang.name, 36, y - 15, 20)}
-        <text x="68" y="${y}" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-          font-size="14" font-weight="600" fill="${theme.inkDark}">${esc(lang.name)}</text>
+        <text x="68" y="${y}" font-family="${FONT_SANS}"
+          font-size="14" font-weight="500" fill="${theme.inkPrimary}">${esc(lang.name)}</text>
         ${slots}
-        <text x="${W - 36}" y="${y}" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-          font-size="13" font-weight="600" fill="${theme.inkMuted}">${lang.percent}%</text>
+        <text x="${W - 36}" y="${y}" text-anchor="end" font-family="${FONT_MONO}"
+          font-size="13" font-weight="${idx === 0 ? "600" : "400"}" fill="${idx === 0 ? theme.accent : theme.inkSecondary}">${lang.percent}%</text>
       `;
     })
     .join("");
@@ -882,16 +914,21 @@ function generateGenresSvg(data, theme) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Genres - Top Languages">
   <defs>
     <clipPath id="genres-clip">
-      <rect width="${W}" height="${H}" rx="14" />
+      <rect width="${W}" height="${H}" rx="16" />
     </clipPath>
   </defs>
   <g clip-path="url(#genres-clip)">
-    <rect width="${W}" height="${H}" fill="${theme.creamBg}" />
-    <rect width="${W}" height="34" fill="${theme.primary}" />
-    <text x="36" y="21.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-      font-size="11" font-weight="700" letter-spacing="1.8" fill="${theme.onPrimary}">GENRES</text>
+    <rect width="${W}" height="${H}" fill="${theme.surface}" />
+    <rect width="${W}" height="38" fill="${theme.surfaceInset}" />
+    <line x1="0" y1="38" x2="${W}" y2="38" stroke="${theme.borderSubtle}" stroke-width="1" />
+    <circle cx="38" cy="19" r="3" fill="${theme.accent}" />
+    <text x="50" y="23" font-family="${FONT_MONO}"
+      font-size="11" font-weight="600" letter-spacing="1.8" fill="${theme.inkSecondary}">GENRES</text>
+    <text x="${W - 36}" y="23" text-anchor="end" font-family="${FONT_MONO}"
+      font-size="10.5" letter-spacing="1.2" fill="${theme.inkMuted}">TOP LANGUAGES</text>
     ${rows}
   </g>
+  <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="16" fill="none" stroke="${theme.borderSubtle}" stroke-width="1" />
 </svg>`;
 }
 
@@ -901,10 +938,10 @@ function generateEqualizer26wSvg(data, theme) {
   const weeks = data.contributions.weekly26;
   const maxWeek = Math.max(1, ...weeks);
 
-  const startX = 36;
+  const startX = 48;
   const baseY = 194;
-  const maxH = 112;
-  const barW = 13;
+  const maxH = 104;
+  const barW = 12.2;
   const gap = 4.6;
 
   const bars = weeks
@@ -917,12 +954,12 @@ function generateEqualizer26wSvg(data, theme) {
       const y = (baseY - h).toFixed(2);
       const fill =
         count === 0
-          ? theme.creamSlotEmpty
+          ? theme.barZero
           : ratio >= 0.85
-          ? theme.barCreamHigh
+          ? theme.barHigh
           : ratio >= 0.4
-          ? theme.barCreamMid
-          : theme.barCreamLow;
+          ? theme.barMid
+          : theme.barLow;
       const animClass = count === 0 ? "eq26-idle" : "eq26-active";
       const dur = (1.15 + ((i * 5) % 8) * 0.13).toFixed(2);
       const delay = (((i * 11) % 15) * -0.12).toFixed(2);
@@ -956,34 +993,40 @@ function generateEqualizer26wSvg(data, theme) {
   </style>
   <defs>
     <clipPath id="eq26-clip">
-      <rect width="${W}" height="${H}" rx="14" />
+      <rect width="${W}" height="${H}" rx="16" />
     </clipPath>
   </defs>
   <g clip-path="url(#eq26-clip)">
-    <rect width="${W}" height="${H}" fill="${theme.creamBg}" />
-    <rect width="${W}" height="34" fill="${theme.primary}" />
-    <text x="36" y="21.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-      font-size="11" font-weight="700" letter-spacing="1.8" fill="${theme.onPrimary}">EQUALIZER  ·  26 WEEKS</text>
+    <rect width="${W}" height="${H}" fill="${theme.surface}" />
+    <rect width="${W}" height="38" fill="${theme.surfaceInset}" />
+    <line x1="0" y1="38" x2="${W}" y2="38" stroke="${theme.borderSubtle}" stroke-width="1" />
+    <circle cx="38" cy="19" r="3" fill="${theme.accent}" />
+    <text x="50" y="23" font-family="${FONT_MONO}"
+      font-size="11" font-weight="600" letter-spacing="1.8" fill="${theme.inkSecondary}">EQUALIZER  ·  26 WEEKS</text>
+    <text x="${W - 36}" y="23" text-anchor="end" font-family="${FONT_MONO}"
+      font-size="10.5" letter-spacing="1.2" fill="${theme.inkMuted}">ACTIVITY</text>
 
-    <!-- 26-Week Bars -->
+    <!-- Inset Well for 26-Week Bars -->
+    <rect x="34" y="60" width="462" height="152" rx="12" fill="${theme.surfaceInset}" stroke="${theme.borderSubtle}" stroke-width="1" />
     ${bars}
 
     <!-- Stats Stack -->
-    <text x="536" y="76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-      font-size="10.5" font-weight="600" letter-spacing="1.4" fill="${theme.inkMuted}">ON REPEAT</text>
-    <text x="536" y="100" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-      font-size="21" font-weight="800" fill="${theme.inkDark}">${esc(plural(data.contributions.currentStreak, "day"))}</text>
+    <text x="536" y="80" font-family="${FONT_MONO}"
+      font-size="10.5" font-weight="500" letter-spacing="1.4" fill="${theme.inkMuted}">ON REPEAT</text>
+    <text x="536" y="104" font-family="${FONT_SANS}"
+      font-size="21" font-weight="600" fill="${data.contributions.currentStreak > 0 ? theme.accent : theme.inkPrimary}">${esc(plural(data.contributions.currentStreak, "day"))}</text>
 
-    <text x="536" y="128" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-      font-size="10.5" font-weight="600" letter-spacing="1.4" fill="${theme.inkMuted}">LONGEST PLAY</text>
-    <text x="536" y="152" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-      font-size="21" font-weight="800" fill="${theme.inkDark}">${esc(plural(data.contributions.longestStreak, "day"))}</text>
+    <text x="536" y="132" font-family="${FONT_MONO}"
+      font-size="10.5" font-weight="500" letter-spacing="1.4" fill="${theme.inkMuted}">LONGEST PLAY</text>
+    <text x="536" y="156" font-family="${FONT_SANS}"
+      font-size="21" font-weight="600" fill="${theme.inkPrimary}">${esc(plural(data.contributions.longestStreak, "day"))}</text>
 
-    <text x="536" y="180" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-      font-size="10.5" font-weight="600" letter-spacing="1.4" fill="${theme.inkMuted}">PLAYS THIS YEAR</text>
-    <text x="536" y="204" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
-      font-size="21" font-weight="800" fill="${theme.inkDark}">${data.contributions.total}</text>
+    <text x="536" y="184" font-family="${FONT_MONO}"
+      font-size="10.5" font-weight="500" letter-spacing="1.4" fill="${theme.inkMuted}">PLAYS THIS YEAR</text>
+    <text x="536" y="208" font-family="${FONT_SANS}"
+      font-size="21" font-weight="600" fill="${theme.accent}">${data.contributions.total}</text>
   </g>
+  <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="16" fill="none" stroke="${theme.borderSubtle}" stroke-width="1" />
 </svg>`;
 }
 
@@ -1000,7 +1043,9 @@ function generateReadme(data, theme) {
 
 <br />
 
-<img src="./assets/liner-notes.svg" alt="Liner Notes — ${data.user.name}" width="100%" />
+<a href="${PORTFOLIO_URL}">
+  <img src="./assets/liner-notes.svg" alt="Liner Notes — ${data.user.name} (${PORTFOLIO_HOST})" width="100%" />
+</a>
 
 <br />
 
@@ -1042,7 +1087,7 @@ async function main() {
         user: data.user.login,
         name: data.user.name,
         topLanguage: theme.language,
-        themeColor: theme.primary,
+        themeColor: theme.accent,
         totalStars: data.user.totalStars,
         publicRepos: data.user.publicRepos,
         contributions: data.contributions.total,
