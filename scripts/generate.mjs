@@ -581,10 +581,10 @@ function generateHeroCassetteSvg(data, theme) {
       return `
         ${activeHighlight}
         <text x="488" y="${y}" font-family="${FONT_MONO}"
-          font-size="11.5" font-weight="${isPlaying ? "600" : "400"}" fill="${isPlaying ? theme.accent : theme.inkMuted}">${num}</text>
+          font-size="11.5" font-weight="${isPlaying ? "500" : "400"}" fill="${isPlaying ? theme.accent : theme.inkMuted}">${num}</text>
         ${renderLangIcon(lang, 514, y - 12.5, 16)}
         <text x="540" y="${y}" font-family="${FONT_SANS}"
-          font-size="13" font-weight="${isPlaying ? "600" : "500"}" fill="${isPlaying ? theme.inkPrimary : theme.inkSecondary}">${esc(truncate(repo.name, 26))}</text>
+          font-size="13" font-weight="${isPlaying ? "500" : "400"}" fill="${isPlaying ? theme.inkPrimary : theme.inkSecondary}">${esc(truncate(repo.name, 26))}</text>
         <text x="840" y="${y}" text-anchor="end" font-family="${FONT_MONO}"
           font-size="11.5" fill="${isPlaying ? theme.accent : theme.inkMuted}">★ ${repo.stargazers_count || 0}</text>
       `;
@@ -687,7 +687,7 @@ function generateHeroCassetteSvg(data, theme) {
     <line x1="56" y1="77" x2="428" y2="77" stroke="${theme.borderSubtle}" stroke-width="1" />
     <circle cx="71" cy="63.5" r="3" fill="${theme.accent}" />
     <text x="82" y="67.5" font-family="${FONT_MONO}"
-      font-size="10" font-weight="600" letter-spacing="1.4" fill="${theme.inkSecondary}">SIDE A  ·  ${esc(theme.language.toUpperCase())}</text>
+      font-size="10" font-weight="500" letter-spacing="1.4" fill="${theme.inkSecondary}">SIDE A  ·  ${esc(theme.language.toUpperCase())}</text>
     ${renderLangIcon(theme.language, 400, 56, 15)}
 
     <!-- User Name (Portfolio Serif) & Subtitle -->
@@ -713,10 +713,10 @@ function generateHeroCassetteSvg(data, theme) {
   <!-- Now Playing Bar -->
   <circle class="status-dot" cx="72" cy="216.5" r="3" fill="${theme.accent}" />
   <text x="82" y="220" font-family="${FONT_MONO}"
-    font-size="9.5" font-weight="600" letter-spacing="1.4" fill="${theme.accent}">NOW PLAYING</text>
+    font-size="9.5" font-weight="500" letter-spacing="1.4" fill="${theme.accent}">NOW PLAYING</text>
 
   <text x="68" y="241" font-family="${FONT_SANS}"
-    font-size="13.5" font-weight="600" fill="${theme.inkPrimary}">${esc(truncate(nowPlaying.name, 24))}</text>
+    font-size="13.5" font-weight="500" fill="${theme.inkPrimary}">${esc(truncate(nowPlaying.name, 24))}</text>
   <text x="416" y="241" text-anchor="end" font-family="${FONT_MONO}"
     font-size="11" fill="${theme.inkMuted}">★ ${nowPlaying.stargazers_count || 0}  ·  ${esc(nowPlayingLang)}</text>
 
@@ -732,7 +732,7 @@ function generateHeroCassetteSvg(data, theme) {
 
   <!-- Right Panel: Tracklist -->
   <text x="488" y="42" font-family="${FONT_MONO}"
-    font-size="10.5" font-weight="600" letter-spacing="1.8" fill="${theme.inkMuted}">TRACKLIST</text>
+    font-size="10.5" font-weight="500" letter-spacing="1.8" fill="${theme.inkMuted}">TRACKLIST</text>
   <line x1="474" y1="50" x2="848" y2="50" stroke="${theme.borderSubtle}" stroke-width="1" />
   ${trackRows}
 
@@ -788,7 +788,7 @@ function generateLinerNotesSvg(data, theme) {
     <line x1="0" y1="38" x2="${W}" y2="38" stroke="${theme.borderSubtle}" stroke-width="1" />
     <circle cx="38" cy="19" r="3" fill="${theme.accent}" />
     <text x="50" y="23" font-family="${FONT_MONO}"
-      font-size="11" font-weight="600" letter-spacing="1.8" fill="${theme.inkSecondary}">LINER NOTES</text>
+      font-size="11" font-weight="500" letter-spacing="1.8" fill="${theme.inkSecondary}">LINER NOTES</text>
     <text x="${W - 36}" y="23" text-anchor="end" font-family="${FONT_MONO}"
       font-size="11" fill="${theme.inkMuted}">${PORTFOLIO_HOST} ↗</text>
 
@@ -841,11 +841,11 @@ function generateSideBTracksSvg(data, theme) {
           font-size="12" fill="${idx === 0 ? theme.accent : theme.inkMuted}">${num}</text>
         ${renderLangIcon(lang, 70, y - 14, 18)}
         <text x="100" y="${y}" font-family="${FONT_SANS}"
-          font-size="14" font-weight="600" fill="${theme.inkPrimary}">${esc(truncate(repo.name, 24))}</text>
+          font-size="14" font-weight="500" fill="${theme.inkPrimary}">${esc(truncate(repo.name, 24))}</text>
         <text x="326" y="${y}" font-family="${FONT_SANS}"
           font-size="13" fill="${theme.inkSecondary}">${esc(desc)}</text>
         <text x="${W - 36}" y="${y}" text-anchor="end" font-family="${FONT_MONO}"
-          font-size="12" font-weight="${hasStars ? "600" : "400"}" fill="${hasStars ? theme.accent : theme.inkMuted}">★ ${repo.stargazers_count || 0}</text>
+          font-size="12" font-weight="${hasStars ? "500" : "400"}" fill="${hasStars ? theme.accent : theme.inkMuted}">★ ${repo.stargazers_count || 0}</text>
         ${divider}
       `;
     })
@@ -863,7 +863,7 @@ function generateSideBTracksSvg(data, theme) {
     <line x1="0" y1="38" x2="${W}" y2="38" stroke="${theme.borderSubtle}" stroke-width="1" />
     <circle cx="38" cy="19" r="3" fill="${theme.accent}" />
     <text x="50" y="23" font-family="${FONT_MONO}"
-      font-size="11" font-weight="600" letter-spacing="1.8" fill="${theme.inkSecondary}">SIDE B  ·  THE TRACKS</text>
+      font-size="11" font-weight="500" letter-spacing="1.8" fill="${theme.inkSecondary}">SIDE B  ·  THE TRACKS</text>
     <text x="${W - 36}" y="23" text-anchor="end" font-family="${FONT_MONO}"
       font-size="10.5" letter-spacing="1.2" fill="${theme.inkMuted}">REPOSITORIES</text>
     ${rows}
@@ -903,10 +903,10 @@ function generateGenresSvg(data, theme) {
       return `
         ${renderLangIcon(lang.name, 36, y - 15, 20)}
         <text x="68" y="${y}" font-family="${FONT_SANS}"
-          font-size="14" font-weight="500" fill="${theme.inkPrimary}">${esc(lang.name)}</text>
+          font-size="14" font-weight="400" fill="${theme.inkPrimary}">${esc(lang.name)}</text>
         ${slots}
         <text x="${W - 36}" y="${y}" text-anchor="end" font-family="${FONT_MONO}"
-          font-size="13" font-weight="${idx === 0 ? "600" : "400"}" fill="${idx === 0 ? theme.accent : theme.inkSecondary}">${lang.percent}%</text>
+          font-size="13" font-weight="${idx === 0 ? "500" : "400"}" fill="${idx === 0 ? theme.accent : theme.inkSecondary}">${lang.percent}%</text>
       `;
     })
     .join("");
@@ -923,7 +923,7 @@ function generateGenresSvg(data, theme) {
     <line x1="0" y1="38" x2="${W}" y2="38" stroke="${theme.borderSubtle}" stroke-width="1" />
     <circle cx="38" cy="19" r="3" fill="${theme.accent}" />
     <text x="50" y="23" font-family="${FONT_MONO}"
-      font-size="11" font-weight="600" letter-spacing="1.8" fill="${theme.inkSecondary}">GENRES</text>
+      font-size="11" font-weight="500" letter-spacing="1.8" fill="${theme.inkSecondary}">GENRES</text>
     <text x="${W - 36}" y="23" text-anchor="end" font-family="${FONT_MONO}"
       font-size="10.5" letter-spacing="1.2" fill="${theme.inkMuted}">TOP LANGUAGES</text>
     ${rows}
@@ -1002,7 +1002,7 @@ function generateEqualizer26wSvg(data, theme) {
     <line x1="0" y1="38" x2="${W}" y2="38" stroke="${theme.borderSubtle}" stroke-width="1" />
     <circle cx="38" cy="19" r="3" fill="${theme.accent}" />
     <text x="50" y="23" font-family="${FONT_MONO}"
-      font-size="11" font-weight="600" letter-spacing="1.8" fill="${theme.inkSecondary}">EQUALIZER  ·  26 WEEKS</text>
+      font-size="11" font-weight="500" letter-spacing="1.8" fill="${theme.inkSecondary}">EQUALIZER  ·  26 WEEKS</text>
     <text x="${W - 36}" y="23" text-anchor="end" font-family="${FONT_MONO}"
       font-size="10.5" letter-spacing="1.2" fill="${theme.inkMuted}">ACTIVITY</text>
 
@@ -1012,19 +1012,19 @@ function generateEqualizer26wSvg(data, theme) {
 
     <!-- Stats Stack -->
     <text x="536" y="80" font-family="${FONT_MONO}"
-      font-size="10.5" font-weight="500" letter-spacing="1.4" fill="${theme.inkMuted}">ON REPEAT</text>
+      font-size="10.5" font-weight="400" letter-spacing="1.4" fill="${theme.inkMuted}">ON REPEAT</text>
     <text x="536" y="104" font-family="${FONT_SANS}"
-      font-size="21" font-weight="600" fill="${data.contributions.currentStreak > 0 ? theme.accent : theme.inkPrimary}">${esc(plural(data.contributions.currentStreak, "day"))}</text>
+      font-size="21" font-weight="500" fill="${data.contributions.currentStreak > 0 ? theme.accent : theme.inkPrimary}">${esc(plural(data.contributions.currentStreak, "day"))}</text>
 
     <text x="536" y="132" font-family="${FONT_MONO}"
-      font-size="10.5" font-weight="500" letter-spacing="1.4" fill="${theme.inkMuted}">LONGEST PLAY</text>
+      font-size="10.5" font-weight="400" letter-spacing="1.4" fill="${theme.inkMuted}">LONGEST PLAY</text>
     <text x="536" y="156" font-family="${FONT_SANS}"
-      font-size="21" font-weight="600" fill="${theme.inkPrimary}">${esc(plural(data.contributions.longestStreak, "day"))}</text>
+      font-size="21" font-weight="500" fill="${theme.inkPrimary}">${esc(plural(data.contributions.longestStreak, "day"))}</text>
 
     <text x="536" y="184" font-family="${FONT_MONO}"
-      font-size="10.5" font-weight="500" letter-spacing="1.4" fill="${theme.inkMuted}">PLAYS THIS YEAR</text>
+      font-size="10.5" font-weight="400" letter-spacing="1.4" fill="${theme.inkMuted}">PLAYS THIS YEAR</text>
     <text x="536" y="208" font-family="${FONT_SANS}"
-      font-size="21" font-weight="600" fill="${theme.accent}">${data.contributions.total}</text>
+      font-size="21" font-weight="500" fill="${theme.accent}">${data.contributions.total}</text>
   </g>
   <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="16" fill="none" stroke="${theme.borderSubtle}" stroke-width="1" />
 </svg>`;

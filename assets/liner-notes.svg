@@ -15,7 +15,7 @@
     <line x1="0" y1="38" x2="880" y2="38" stroke="#262626" stroke-width="1" />
     <circle cx="38" cy="19" r="3" fill="#FF4401" />
     <text x="50" y="23" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
-      font-size="11" font-weight="600" letter-spacing="1.8" fill="#9A9FA8">LINER NOTES</text>
+      font-size="11" font-weight="500" letter-spacing="1.8" fill="#9A9FA8">LINER NOTES</text>
     <text x="844" y="23" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
       font-size="11" fill="#6E737C">husnulfikri.my.id ↗</text>
 
